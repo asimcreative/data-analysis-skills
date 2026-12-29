@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Define a Metric Precisely: free agent skill | Data Analysis Skills</title>
+<meta name="description" content="Writes an exact definition for a business or research metric, with numerator, denominator, unit of analysis, filters, time window, time zone, source tables...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/data-analysis-skills/skill/metric-definition-spec/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Analysis Skills">
+<meta property="og:title" content="Define a Metric Precisely: free agent skill | Data Analysis Skills">
+<meta property="og:description" content="Writes an exact definition for a business or research metric, with numerator, denominator, unit of analysis, filters, time window, time zone, source tables and known caveats, and catches traps like...">
+<meta property="og:url" content="https://asimcreative.github.io/data-analysis-skills/skill/metric-definition-spec/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/data-analysis-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Define a Metric Precisely","name":"Define a Metric Precisely","description":"Writes an exact definition for a business or research metric, with numerator, denominator, unit of analysis, filters, time window, time zone, source tables and known caveats, and catches traps like average of ratios versus ratio of totals. Use when someone asks how to calculate conversion rate, churn, retention, active users or average order value, when two reports show different numbers for the same metric, or when setting up a KPI or dashboard.","url":"https://asimcreative.github.io/data-analysis-skills/skill/metric-definition-spec/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"metric definition spec, data-analysis, data-science, statistics, data-cleaning, exploratory-data-analysis","isPartOf":{"@type":"CreativeWork","name":"Data Analysis Skills","url":"https://asimcreative.github.io/data-analysis-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/data-analysis-skills/skill/metric-definition-spec/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Analysis Skills","item":"https://asimcreative.github.io/data-analysis-skills/"},{"@type":"ListItem","position":2,"name":"Define a Metric Precisely","item":"https://asimcreative.github.io/data-analysis-skills/skill/metric-definition-spec/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Data Analysis Skills</a> / Define a Metric Precisely</nav>
+<h1>Define a Metric Precisely</h1>
+<p>Writes an exact definition for a business or research metric, with numerator, denominator, unit of analysis, filters, time window, time zone, source tables and known caveats, and catches traps like average of ratios versus ratio of totals. Use when someone asks how to calculate conversion rate, churn, retention, active users or average order value, when two reports show different numbers for the same metric, or when setting up a KPI or dashboard.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/data-analysis-skills/blob/main/skills/metric-definition-spec/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>When two teams report different numbers for &quot;conversion rate&quot;, both are usually computing correctly from different definitions. A metric is only as useful as its definition is exact. This skill writes that definition down so the number means the same thing every time, to everyone.</p>
+<h2 id="the-parts-of-a-definition">The parts of a definition</h2>
+<p>Every metric needs all of these. If one is missing, the number is ambiguous.</p>
+<ul><li><strong>Name and purpose.</strong> What it measures and which decision it informs.</li><li><strong>Unit of analysis.</strong> Users, sessions, orders, accounts, devices. This choice changes the number more than anything else.</li><li><strong>Numerator.</strong> What is counted or summed, with the exact event or field.</li><li><strong>Denominator.</strong> What it is divided by. For a rate, who was eligible to do the thing.</li><li><strong>Filters and exclusions.</strong> Test accounts, staff, refunds, bots, cancelled orders, free plans.</li><li><strong>Time window.</strong> Calendar month or rolling 30 days? How long after the first event does the second one count (a 7-day conversion window, for example)?</li><li><strong>Time zone and cut-off.</strong> Which zone defines &quot;a day&quot;?</li><li><strong>Attribution.</strong> If an outcome can be credited to more than one thing, which rule applies?</li><li><strong>Source.</strong> Tables, fields, and the query or code that computes it.</li><li><strong>Owner and version.</strong> Who maintains it, and when the definition last changed.</li></ul>
+<h2 id="ratio-traps">Ratio traps</h2>
+<p><strong>Average of ratios versus ratio of totals.</strong> These answer different questions.</p>
+<p>Hypothetical example: store A has 10 visits and 5 orders (50%), store B has 990 visits and 99 orders (10%).</p>
+<ul><li>Average of the two store rates: (50% + 10%) / 2 = 30%.</li><li>Ratio of totals: 104 orders / 1,000 visits = 10.4%.</li></ul>
+<p>The second describes the business. The first describes a typical store, heavily swayed by tiny ones. Pick on purpose and write which.</p>
+<pre><code class="language-sql">-- Ratio of totals: one rate for the whole business
+SELECT SUM(orders) * 1.0 / SUM(visits) AS conversion_rate
+FROM store_daily;
+
+-- Average of per-store rates: the typical store
+SELECT AVG(orders * 1.0 / NULLIF(visits, 0)) AS avg_store_conversion
+FROM store_daily;</code></pre>
+<p>The <code>* 1.0</code> avoids integer division, which some databases apply when both values are whole numbers. <code>NULLIF</code> avoids dividing by zero.</p>
+<p><strong>Denominator drift.</strong> If the denominator's definition changes (a new sign-up flow counts people earlier), the rate moves with no change in behavior.</p>
+<p><strong>Mixed grains.</strong> Orders per user computed from an order table joined to a session table can multiply rows. Compute each part at its own grain, then divide.</p>
+<h2 id="common-metrics-that-need-extra-care">Common metrics that need extra care</h2>
+<ul><li><strong>Churn.</strong> Churned in this period divided by customers at the start of the period? Or by the average customer count? Do customers who joined and left within the period count? Is a paused account churned?</li><li><strong>Retention.</strong> Classic (active on day N exactly) or rolling (active on day N or later)? Measured from sign-up or from first purchase?</li><li><strong>Active users.</strong> Active means what action? Logging in, or doing the core action? Is &quot;monthly&quot; a calendar month or the last 30 days?</li><li><strong>Average order value.</strong> Before or after discounts, tax, shipping and refunds?</li><li><strong>Growth rate.</strong> Month over month, or the same month last year? Compound or simple?</li></ul>
+<h2 id="pair-every-metric-with-a-counterweight">Pair every metric with a counterweight</h2>
+<p>A metric pushed alone gets gamed or bent. People optimize what is measured, sometimes at the cost of what was meant. For each main metric, name one guardrail that would show harm: conversion rate with refund rate, response time with resolution rate, sign-ups with first-week activity.</p>
+<h2 id="the-definition-card">The definition card</h2>
+<pre><code class="language-text">Metric:        &lt;name&gt;
+Purpose:       &lt;decision it informs&gt;
+Unit:          &lt;users | sessions | orders | ...&gt;
+Numerator:     &lt;exact event/field and condition&gt;
+Denominator:   &lt;exact population eligible&gt;
+Exclusions:    &lt;test, staff, bots, refunds, ...&gt;
+Window:        &lt;calendar or rolling; conversion window&gt;
+Time zone:     &lt;zone used to cut days&gt;
+Source:        &lt;tables, fields, query file&gt;
+Guardrail:     &lt;counter-metric&gt;
+Caveats:       &lt;known gaps or quirks&gt;
+Owner/version: &lt;name, date of last change&gt;
+Example:       &lt;a worked calculation with small numbers&gt;</code></pre>
+<h2 id="settle-disagreements">Settle disagreements</h2>
+<p>When two numbers clash:</p>
+<ol><li>Write both definitions in the card format side by side.</li><li>Find the first slot where they differ.</li><li>Compute both on the same data to show the gap comes from that slot.</li><li>Ask the metric's owner or the user which definition the decision needs. Do not pick one quietly.</li></ol>
+<h2 id="check-the-definition">Check the definition</h2>
+<ul><li>A new analyst could compute the number from the card alone.</li><li>The worked example on the card gives the stated result.</li><li>The number reconciles to an existing trusted report, or the difference is explained.</li><li>The user has agreed to the definition before it goes into a dashboard or report.</li></ul>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/data-analysis-skills --skill metric-definition-spec</code></pre><p>Or copy the <code>skills/metric-definition-spec</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#the-parts-of-a-definition">The parts of a definition</a></li><li><a href="#ratio-traps">Ratio traps</a></li><li><a href="#common-metrics-that-need-extra-care">Common metrics that need extra care</a></li><li><a href="#pair-every-metric-with-a-counterweight">Pair every metric with a counterweight</a></li><li><a href="#the-definition-card">The definition card</a></li><li><a href="#settle-disagreements">Settle disagreements</a></li><li><a href="#check-the-definition">Check the definition</a></li></ul></div>
+<div class="box"><h2>More Data Analysis Skills</h2><ul><li><a href="../ab-test-readout/">Read Out an A/B Test Result</a></li><li><a href="../analysis-question-framing/">Frame an Analysis Question</a></li><li><a href="../causal-claim-check/">Check a Cause-and-Effect Claim</a></li><li><a href="../dataset-provenance-check/">Check Where a Dataset Came From</a></li><li><a href="../exploratory-analysis-plan/">Explore a Dataset With a Plan</a></li><li><a href="../findings-report-writing/">Write Up Findings Honestly</a></li><li><a href="../honest-chart-design/">Make Charts That Tell the Truth</a></li><li><a href="../hypothesis-test-chooser/">Choose and Run a Statistical Test</a></li><li><a href="../messy-data-cleaning/">Clean a Messy Table Without Losing the Truth</a></li><li><a href="../missing-data-handling/">Handle Missing Values</a></li><li><a href="../outlier-investigation/">Investigate Outliers Before Removing Them</a></li><li><a href="../personal-data-safe-analysis/">Analyze Data That Contains Personal Information</a></li><li><a href="../sample-size-planner/">Plan the Sample Size Before a Test</a></li><li><a href="../spreadsheet-error-audit/">Audit a Spreadsheet for Errors</a></li><li><a href="../sql-query-sanity-check/">Sanity-Check an Analysis SQL Query</a></li><li><a href="../survey-results-analysis/">Analyze Survey Results Fairly</a></li><li><a href="../trend-and-seasonality-check/">Tell a Real Trend From Noise and Season</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

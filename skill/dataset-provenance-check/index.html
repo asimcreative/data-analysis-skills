@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check Where a Dataset Came From: free agent skill | Data Analysis Skills</title>
+<meta name="description" content="Checks where a dataset came from before anyone trusts it, covering who collected it and how, what one row means, which records are missing by design, changes...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/data-analysis-skills/skill/dataset-provenance-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Analysis Skills">
+<meta property="og:title" content="Check Where a Dataset Came From: free agent skill | Data Analysis Skills">
+<meta property="og:description" content="Checks where a dataset came from before anyone trusts it, covering who collected it and how, what one row means, which records are missing by design, changes in definitions over time, units, time...">
+<meta property="og:url" content="https://asimcreative.github.io/data-analysis-skills/skill/dataset-provenance-check/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/data-analysis-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Check Where a Dataset Came From","name":"Check Where a Dataset Came From","description":"Checks where a dataset came from before anyone trusts it, covering who collected it and how, what one row means, which records are missing by design, changes in definitions over time, units, time zones and whether the totals match a trusted source. Use when you receive a new CSV, export, database table or third-party dataset, when numbers do not match another report, or before building any analysis on data you did not collect.","url":"https://asimcreative.github.io/data-analysis-skills/skill/dataset-provenance-check/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"dataset provenance check, data-analysis, data-science, statistics, data-cleaning, exploratory-data-analysis","isPartOf":{"@type":"CreativeWork","name":"Data Analysis Skills","url":"https://asimcreative.github.io/data-analysis-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/data-analysis-skills/skill/dataset-provenance-check/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Analysis Skills","item":"https://asimcreative.github.io/data-analysis-skills/"},{"@type":"ListItem","position":2,"name":"Check Where a Dataset Came From","item":"https://asimcreative.github.io/data-analysis-skills/skill/dataset-provenance-check/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Data Analysis Skills</a> / Check Where a Dataset Came From</nav>
+<h1>Check Where a Dataset Came From</h1>
+<p>Checks where a dataset came from before anyone trusts it, covering who collected it and how, what one row means, which records are missing by design, changes in definitions over time, units, time zones and whether the totals match a trusted source. Use when you receive a new CSV, export, database table or third-party dataset, when numbers do not match another report, or before building any analysis on data you did not collect.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/data-analysis-skills/blob/main/skills/dataset-provenance-check/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>A clean-looking file can still be the wrong data. It may cover only some customers, use a changed definition halfway through, or count each order twice because of how it was exported. This skill is the short investigation an experienced analyst does before computing anything, and it ends with a one-page provenance card.</p>
+<h2 id="questions-for-the-person-who-supplied-the-data">Questions for the person who supplied the data</h2>
+<p>Ask these in plain words. Many answers only the data owner knows.</p>
+<ul><li><strong>Origin.</strong> Which system produced it? Was it typed by people, logged by software, bought from a vendor or scraped?</li><li><strong>Extraction.</strong> Who exported it, when, and with what query, filter or report setting? Ask for the query if there is one.</li><li><strong>Purpose.</strong> Why was it collected in the first place? Data collected for billing will be careful about money and careless about everything else.</li><li><strong>Coverage.</strong> Which people, products, regions or dates should be in it? Which are left out on purpose (test accounts, refunds, staff)?</li><li><strong>Changes.</strong> Did tracking, forms, definitions or systems change during the period? Migrations and redesigns create sudden jumps that look like real events.</li><li><strong>Known problems.</strong> Outages, backfills, duplicates, late-arriving records?</li></ul>
+<h2 id="find-the-grain">Find the grain</h2>
+<p>The grain is what one row stands for: one order, one order line, one customer per day, one survey response. Most wrong totals come from a wrong guess about grain.</p>
+<ol><li>Write down what you think one row is.</li><li>Pick the columns that should identify a row uniquely.</li><li>Test it.</li></ol>
+<pre><code class="language-python">import pandas as pd
+
+df = pd.read_csv(&quot;orders.csv&quot;, dtype=str, keep_default_na=False)
+key = [&quot;order_id&quot;, &quot;line_number&quot;]
+
+print(&quot;rows:&quot;, len(df))
+print(&quot;unique keys:&quot;, len(df.drop_duplicates(subset=key)))
+
+dupes = df[df.duplicated(subset=key, keep=False)].sort_values(key)
+print(dupes.head(20))</code></pre>
+<p>If the counts differ, the grain is not what you thought, or there are true duplicates. Look at the duplicate rows side by side before deciding which.</p>
+<h2 id="check-coverage-and-gaps">Check coverage and gaps</h2>
+<ul><li>Count rows per day, week or month. Missing days, sudden drops to zero and sharp step changes are the first things to explain.</li><li>Count rows per category that should always be present (each store, each region). A store with no rows for a month is a data question before it is a business one.</li><li>Check the minimum and maximum date. Exports often stop at a row limit or cut off at a time zone boundary.</li><li>Look for the last few days being low. Many systems fill in late records over days or weeks.</li></ul>
+<h2 id="reconcile-to-a-trusted-number">Reconcile to a trusted number</h2>
+<p>Find one figure that someone already trusts: the revenue in the finance report, the user count in the admin panel, the headcount from HR. Recompute it from the dataset using the same definition.</p>
+<ul><li>If it matches, record the match and the definition used.</li><li>If it is off, find out why before going on. Typical reasons: different time zone, tax or shipping included or not, refunds netted or not, test accounts, a filter in the export.</li><li>A small, explained difference is fine. An unexplained one is a stop sign.</li></ul>
+<h2 id="units-codes-and-time">Units, codes and time</h2>
+<ul><li>Currency and whether amounts are in cents or whole units.</li><li>Time zone of every timestamp column, and whether it is stored as local time or as a universal time standard.</li><li>Codes and their meanings (status 3 = cancelled?). Ask for the lookup table rather than guessing.</li><li>Free-text fields that hide structured values, like &quot;N/A&quot;, &quot;unknown&quot;, &quot;-&quot; or &quot;0&quot; used for missing.</li></ul>
+<h2 id="selection-effects">Selection effects</h2>
+<p>Ask who could not appear in this data:</p>
+<ul><li>Only people who finished a sign-up, so anyone who quit is invisible.</li><li>Only customers still active, so those who left are gone (survivorship).</li><li>Only people who opted in to tracking or answered a survey.</li><li>Only records that passed a validation rule, so errors were dropped before you saw them.</li></ul>
+<p>Each of these changes which questions the data can answer. Write them down.</p>
+<h2 id="the-provenance-card">The provenance card</h2>
+<pre><code class="language-text">Dataset:        &lt;file or table name, version or export date&gt;
+Source system:  &lt;where it came from&gt;
+Extracted by:   &lt;person&gt;, on &lt;date&gt;, using &lt;query/report/filter&gt;
+Grain:          one row = &lt;...&gt;; unique key = &lt;columns&gt;; verified: yes/no
+Coverage:       &lt;dates, regions, products&gt;; known exclusions: &lt;...&gt;
+Definitions:    &lt;key columns and what they mean, with units&gt;
+Time zone:      &lt;...&gt;
+Reconciled to:  &lt;trusted figure&gt;; result: &lt;match / off by X because ...&gt;
+Known issues:   &lt;gaps, changes, backfills, duplicates&gt;
+Selection:      &lt;who cannot appear in this data&gt;
+Open questions: &lt;for the data owner&gt;</code></pre>
+<h2 id="before-you-go-further">Before you go further</h2>
+<ul><li>Do not fix anything in the source system or the shared file yourself. Report problems to the user and the data owner.</li><li>If the dataset has personal data, confirm the user is allowed to analyze it for this purpose before you continue.</li><li>Share the provenance card with the user and say plainly which questions the data can and cannot support.</li></ul>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/data-analysis-skills --skill dataset-provenance-check</code></pre><p>Or copy the <code>skills/dataset-provenance-check</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#questions-for-the-person-who-supplied-the-data">Questions for the person who supplied the data</a></li><li><a href="#find-the-grain">Find the grain</a></li><li><a href="#check-coverage-and-gaps">Check coverage and gaps</a></li><li><a href="#reconcile-to-a-trusted-number">Reconcile to a trusted number</a></li><li><a href="#units-codes-and-time">Units, codes and time</a></li><li><a href="#selection-effects">Selection effects</a></li><li><a href="#the-provenance-card">The provenance card</a></li><li><a href="#before-you-go-further">Before you go further</a></li></ul></div>
+<div class="box"><h2>More Data Analysis Skills</h2><ul><li><a href="../ab-test-readout/">Read Out an A/B Test Result</a></li><li><a href="../analysis-question-framing/">Frame an Analysis Question</a></li><li><a href="../causal-claim-check/">Check a Cause-and-Effect Claim</a></li><li><a href="../exploratory-analysis-plan/">Explore a Dataset With a Plan</a></li><li><a href="../findings-report-writing/">Write Up Findings Honestly</a></li><li><a href="../honest-chart-design/">Make Charts That Tell the Truth</a></li><li><a href="../hypothesis-test-chooser/">Choose and Run a Statistical Test</a></li><li><a href="../messy-data-cleaning/">Clean a Messy Table Without Losing the Truth</a></li><li><a href="../metric-definition-spec/">Define a Metric Precisely</a></li><li><a href="../missing-data-handling/">Handle Missing Values</a></li><li><a href="../outlier-investigation/">Investigate Outliers Before Removing Them</a></li><li><a href="../personal-data-safe-analysis/">Analyze Data That Contains Personal Information</a></li><li><a href="../sample-size-planner/">Plan the Sample Size Before a Test</a></li><li><a href="../spreadsheet-error-audit/">Audit a Spreadsheet for Errors</a></li><li><a href="../sql-query-sanity-check/">Sanity-Check an Analysis SQL Query</a></li><li><a href="../survey-results-analysis/">Analyze Survey Results Fairly</a></li><li><a href="../trend-and-seasonality-check/">Tell a Real Trend From Noise and Season</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>
