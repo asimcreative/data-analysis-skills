@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean a Messy Table Without Losing the Truth: free agent skill | Data Analysis Skills</title>
+<meta name="description" content="Cleans a messy table step by step with a script and a cleaning log, so every change can be traced, rerun and undone. Covers loading safely, headers, types,...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/data-analysis-skills/skill/messy-data-cleaning/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Analysis Skills">
+<meta property="og:title" content="Clean a Messy Table Without Losing the Truth: free agent skill | Data Analysis Skills">
+<meta property="og:description" content="Cleans a messy table step by step with a script and a cleaning log, so every change can be traced, rerun and undone. Covers loading safely, headers, types, dates, number formats, inconsistent...">
+<meta property="og:url" content="https://asimcreative.github.io/data-analysis-skills/skill/messy-data-cleaning/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/data-analysis-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Clean a Messy Table Without Losing the Truth","name":"Clean a Messy Table Without Losing the Truth","description":"Cleans a messy table step by step with a script and a cleaning log, so every change can be traced, rerun and undone. Covers loading safely, headers, types, dates, number formats, inconsistent categories, whitespace, duplicates and range checks. Use when someone asks to clean a CSV or Excel file, fix messy data, standardize names or dates, remove duplicates, or prepare data for analysis.","url":"https://asimcreative.github.io/data-analysis-skills/skill/messy-data-cleaning/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"messy data cleaning, data-analysis, data-science, statistics, data-cleaning, exploratory-data-analysis","isPartOf":{"@type":"CreativeWork","name":"Data Analysis Skills","url":"https://asimcreative.github.io/data-analysis-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/data-analysis-skills/skill/messy-data-cleaning/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Analysis Skills","item":"https://asimcreative.github.io/data-analysis-skills/"},{"@type":"ListItem","position":2,"name":"Clean a Messy Table Without Losing the Truth","item":"https://asimcreative.github.io/data-analysis-skills/skill/messy-data-cleaning/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Data Analysis Skills</a> / Clean a Messy Table Without Losing the Truth</nav>
+<h1>Clean a Messy Table Without Losing the Truth</h1>
+<p>Cleans a messy table step by step with a script and a cleaning log, so every change can be traced, rerun and undone. Covers loading safely, headers, types, dates, number formats, inconsistent categories, whitespace, duplicates and range checks. Use when someone asks to clean a CSV or Excel file, fix messy data, standardize names or dates, remove duplicates, or prepare data for analysis.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/data-analysis-skills/blob/main/skills/messy-data-cleaning/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>Cleaning is where analysts quietly change the answer. Every row dropped, every category merged and every date parsed is a choice. This skill does the work in a fixed order, keeps the raw file untouched, and writes a log that lets anyone see what changed and why.</p>
+<h2 id="ground-rules">Ground rules</h2>
+<ul><li><strong>The raw file is read-only.</strong> Save the cleaned version under a new name. Never overwrite the original, and never edit a shared source without the user's OK.</li><li><strong>Script it.</strong> Every change lives in code that can be rerun on next month's export. Hand edits in a spreadsheet cannot be checked or repeated.</li><li><strong>Count rows at every step.</strong> If a step changes the row count, the log says how many and why.</li><li><strong>Ask before dropping data.</strong> Removing rows or columns, merging categories and filling blanks are decisions for the user. Propose them; do not just do them.</li></ul>
+<h2 id="order-of-work">Order of work</h2>
+<ol><li><strong>Load everything as text.</strong> Automatic type guessing destroys data: leading zeros vanish from IDs and postal codes, long numbers turn into scientific notation, and some text values get read as dates. Load as strings, then convert on purpose.</li><li><strong>Fix the headers.</strong> Strip spaces, make them lowercase with underscores, and make them unique. Keep a map from old to new names.</li><li><strong>Trim and normalize text.</strong> Remove leading and trailing spaces, repeated inner spaces and non-breaking spaces. Decide on letter case per column.</li><li><strong>Mark missing values explicitly.</strong> List every placeholder used for missing in this file (&quot;&quot;, &quot;NA&quot;, &quot;N/A&quot;, &quot;-&quot;, &quot;null&quot;, &quot;none&quot;, &quot;?&quot;) and convert those to a real missing value. Ask about &quot;0&quot;: it may be a true zero or a blank in disguise.</li><li><strong>Convert types.</strong> Numbers, dates, booleans. Count how many values fail to convert and look at them before forcing them to missing.</li><li><strong>Standardize categories.</strong> Build an explicit mapping table (&quot;Lahore&quot;, &quot;lahore &quot;, &quot;LHR&quot; to &quot;Lahore&quot;). Show it to the user. Leave unmapped values visible rather than lumping them into &quot;Other&quot; silently.</li><li><strong>Handle duplicates.</strong> Decide what counts as a duplicate (same key, or same everything). Exact copies from an export glitch can go. Two orders with the same amount on the same day may both be real.</li><li><strong>Check ranges and rules.</strong> Ages between 0 and 120, end dates after start dates, totals equal to the sum of parts, percentages between 0 and 100.</li><li><strong>Reconcile.</strong> Compare row counts and key totals to the raw file and to a trusted figure. Explain every gap.</li></ol>
+<h2 id="traps-that-change-results">Traps that change results</h2>
+<ul><li><strong>Ambiguous dates.</strong> &quot;03/04/2024&quot; is March 4 in some countries and April 3 in others. Check a value where the day is above 12 to learn the format, and ask the user which format the source uses. Never let a parser guess row by row.</li><li><strong>Decimal comma.</strong> &quot;1.234,50&quot; and &quot;1,234.50&quot; are the same amount written two ways. Find out the convention before converting.</li><li><strong>Currency and units mixed in one column.</strong> Split them out, then convert with a rate or factor the user supplies.</li><li><strong>Text encoding.</strong> Garbled accented letters or Urdu text usually means the file was read with the wrong encoding. Try UTF-8 first and ask where the file came from.</li><li><strong>Spreadsheet auto-conversion.</strong> If the file passed through a spreadsheet, IDs may already be damaged. Compare against the source system if possible.</li><li><strong>Trailing summary rows.</strong> Exports often end with a &quot;Total&quot; row that doubles every sum.</li></ul>
+<h2 id="a-safe-starting-script">A safe starting script</h2>
+<pre><code class="language-python">import pandas as pd
+
+RAW = &quot;data/raw/customers_2024-06.csv&quot;
+OUT = &quot;data/clean/customers_2024-06.csv&quot;
+MISSING = {&quot;&quot;, &quot;na&quot;, &quot;n/a&quot;, &quot;-&quot;, &quot;null&quot;, &quot;none&quot;, &quot;?&quot;}
+
+log = []
+
+def note(step, before, after, detail=&quot;&quot;):
+    log.append({&quot;step&quot;: step, &quot;rows_before&quot;: before, &quot;rows_after&quot;: after, &quot;detail&quot;: detail})
+
+df = pd.read_csv(RAW, dtype=str, keep_default_na=False, encoding=&quot;utf-8&quot;)
+n = len(df)
+note(&quot;load&quot;, n, n, f&quot;{df.shape[1]} columns&quot;)
+
+df.columns = [c.strip().lower().replace(&quot; &quot;, &quot;_&quot;) for c in df.columns]
+
+for col in df.columns:
+    df[col] = df[col].str.replace(&quot; &quot;, &quot; &quot;).str.strip().str.replace(r&quot;\s+&quot;, &quot; &quot;, regex=True)
+    df.loc[df[col].str.lower().isin(MISSING), col] = pd.NA
+
+amount = pd.to_numeric(df[&quot;amount&quot;], errors=&quot;coerce&quot;)
+bad = df.loc[amount.isna() &amp; df[&quot;amount&quot;].notna(), &quot;amount&quot;]
+note(&quot;amount to number&quot;, n, n, f&quot;{len(bad)} values failed: {bad.unique()[:10].tolist()}&quot;)
+df[&quot;amount&quot;] = amount
+
+df[&quot;signup_date&quot;] = pd.to_datetime(df[&quot;signup_date&quot;], format=&quot;%d/%m/%Y&quot;, errors=&quot;coerce&quot;)
+
+before = len(df)
+df = df.drop_duplicates()
+note(&quot;drop exact duplicates&quot;, before, len(df))
+
+pd.DataFrame(log).to_csv(&quot;data/clean/cleaning_log.csv&quot;, index=False)
+df.to_csv(OUT, index=False)</code></pre>
+<p>The explicit <code>format</code> on the date line is deliberate. Change it to match what the user confirms.</p>
+<h2 id="the-cleaning-log">The cleaning log</h2>
+<p>Keep it next to the output and share it with the result.</p>
+<pre><code class="language-text">Step | Rows before | Rows after | What changed | Why | Approved by
+-----|-------------|------------|--------------|-----|------------</code></pre>
+<p>Add a short list of decisions that need the user's view, for example &quot;14 rows have no customer ID: drop, keep, or look up?&quot;</p>
+<h2 id="done-when">Done when</h2>
+<ul><li>The raw file is unchanged and the cleaned file has a new name.</li><li>The script runs from start to finish on the raw file with no manual steps.</li><li>Every row count change is in the log with a reason.</li><li>Totals and counts reconcile to the raw file, or the difference is explained.</li><li>The user has approved every drop, merge and fill.</li></ul>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/data-analysis-skills --skill messy-data-cleaning</code></pre><p>Or copy the <code>skills/messy-data-cleaning</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#ground-rules">Ground rules</a></li><li><a href="#order-of-work">Order of work</a></li><li><a href="#traps-that-change-results">Traps that change results</a></li><li><a href="#a-safe-starting-script">A safe starting script</a></li><li><a href="#the-cleaning-log">The cleaning log</a></li><li><a href="#done-when">Done when</a></li></ul></div>
+<div class="box"><h2>More Data Analysis Skills</h2><ul><li><a href="../ab-test-readout/">Read Out an A/B Test Result</a></li><li><a href="../analysis-question-framing/">Frame an Analysis Question</a></li><li><a href="../causal-claim-check/">Check a Cause-and-Effect Claim</a></li><li><a href="../dataset-provenance-check/">Check Where a Dataset Came From</a></li><li><a href="../exploratory-analysis-plan/">Explore a Dataset With a Plan</a></li><li><a href="../findings-report-writing/">Write Up Findings Honestly</a></li><li><a href="../honest-chart-design/">Make Charts That Tell the Truth</a></li><li><a href="../hypothesis-test-chooser/">Choose and Run a Statistical Test</a></li><li><a href="../metric-definition-spec/">Define a Metric Precisely</a></li><li><a href="../missing-data-handling/">Handle Missing Values</a></li><li><a href="../outlier-investigation/">Investigate Outliers Before Removing Them</a></li><li><a href="../personal-data-safe-analysis/">Analyze Data That Contains Personal Information</a></li><li><a href="../sample-size-planner/">Plan the Sample Size Before a Test</a></li><li><a href="../spreadsheet-error-audit/">Audit a Spreadsheet for Errors</a></li><li><a href="../sql-query-sanity-check/">Sanity-Check an Analysis SQL Query</a></li><li><a href="../survey-results-analysis/">Analyze Survey Results Fairly</a></li><li><a href="../trend-and-seasonality-check/">Tell a Real Trend From Noise and Season</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

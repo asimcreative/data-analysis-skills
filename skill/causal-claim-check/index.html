@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a Cause-and-Effect Claim: free agent skill | Data Analysis Skills</title>
+<meta name="description" content="Tests whether a cause-and-effect claim from data holds up, checking confounding, reverse causation, selection, regression to the mean, things that changed at...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/data-analysis-skills/skill/causal-claim-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Analysis Skills">
+<meta property="og:title" content="Check a Cause-and-Effect Claim: free agent skill | Data Analysis Skills">
+<meta property="og:description" content="Tests whether a cause-and-effect claim from data holds up, checking confounding, reverse causation, selection, regression to the mean, things that changed at the same time and Simpson's paradox, then...">
+<meta property="og:url" content="https://asimcreative.github.io/data-analysis-skills/skill/causal-claim-check/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/data-analysis-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Check a Cause-and-Effect Claim","name":"Check a Cause-and-Effect Claim","description":"Tests whether a cause-and-effect claim from data holds up, checking confounding, reverse causation, selection, regression to the mean, things that changed at the same time and Simpson's paradox, then suggests a design that gets closer to the cause and wording that matches the evidence. Use when someone says X drives Y, X caused the increase, the campaign worked, or asks whether a correlation means causation, or before a report claims an impact.","url":"https://asimcreative.github.io/data-analysis-skills/skill/causal-claim-check/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"causal claim check, data-analysis, data-science, statistics, data-cleaning, exploratory-data-analysis","isPartOf":{"@type":"CreativeWork","name":"Data Analysis Skills","url":"https://asimcreative.github.io/data-analysis-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/data-analysis-skills/skill/causal-claim-check/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Analysis Skills","item":"https://asimcreative.github.io/data-analysis-skills/"},{"@type":"ListItem","position":2,"name":"Check a Cause-and-Effect Claim","item":"https://asimcreative.github.io/data-analysis-skills/skill/causal-claim-check/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Data Analysis Skills</a> / Check a Cause-and-Effect Claim</nav>
+<h1>Check a Cause-and-Effect Claim</h1>
+<p>Tests whether a cause-and-effect claim from data holds up, checking confounding, reverse causation, selection, regression to the mean, things that changed at the same time and Simpson's paradox, then suggests a design that gets closer to the cause and wording that matches the evidence. Use when someone says X drives Y, X caused the increase, the campaign worked, or asks whether a correlation means causation, or before a report claims an impact.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/data-analysis-skills/blob/main/skills/causal-claim-check/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>&quot;Customers who use the app spend more, so the app makes people spend more.&quot; Maybe. Or big spenders are the ones who install the app. Most analyses that people act on contain a causal claim, often hidden in words like &quot;driver&quot; or &quot;impact&quot;. This skill spots the claim, runs it past the usual alternative explanations, and picks wording that fits the evidence.</p>
+<h2 id="spot-the-claim">Spot the claim</h2>
+<p>Causal words to watch for: caused, led to, drove, driver, impact, effect, because of, thanks to, resulted in, boosted, hurt, works, improves. When you see one, write the claim as &quot;X changed Y&quot; and name X, Y and the population.</p>
+<h2 id="run-the-alternatives">Run the alternatives</h2>
+<p>For each, ask whether it could produce the same pattern without X causing Y. Write a one-line answer and the evidence.</p>
+<ol><li><strong>Confounding.</strong> Does something else drive both X and Y? Customers who are already loyal both open emails and buy more.</li><li><strong>Reverse causation.</strong> Could Y cause X? Stores with rising sales get more staff, not the other way round.</li><li><strong>Selection.</strong> Did units choose X, or were they chosen for it in a way linked to Y? Volunteers for a training scheme are often already more motivated.</li><li><strong>Regression to the mean.</strong> Units picked because they were extreme (worst stores, sickest patients) tend to move toward average next time, with or without any action.</li><li><strong>Coincident change.</strong> What else changed at the same time? Season, price, a competitor, a tracking change, a holiday, a news event.</li><li><strong>Measurement change.</strong> Did the way Y is counted change when X started?</li><li><strong>Chance.</strong> With small numbers or many comparisons, a pattern may be noise.</li></ol>
+<h2 id="simpson-s-paradox">Simpson's paradox</h2>
+<p>A pattern in the total can reverse inside every group when groups are mixed differently. Hypothetical example:</p>
+<div class="table"><table><thead><tr><th>Segment</th><th>Old flow: buyers / visitors</th><th>New flow: buyers / visitors</th></tr></thead><tbody><tr><td>Mobile</td><td>20 / 800 (2.5%)</td><td>60 / 2,000 (3.0%)</td></tr><tr><td>Desktop</td><td>100 / 1,000 (10.0%)</td><td>22 / 200 (11.0%)</td></tr><tr><td>Total</td><td>120 / 1,800 (6.7%)</td><td>82 / 2,200 (3.7%)</td></tr></tbody></table></div>
+<p>The new flow does better on both mobile and desktop, yet looks worse overall, because it got mostly mobile traffic, which converts less. Always break results down by the main segments and check the mix.</p>
+<h2 id="sketch-the-causal-picture">Sketch the causal picture</h2>
+<p>Draw a simple diagram in text with arrows from causes to effects, and include the main other factors:</p>
+<pre><code class="language-text">loyalty --&gt; opens email
+loyalty --&gt; purchases
+opens email --&gt; purchases ?</code></pre>
+<p>Then use it to decide what to adjust for:</p>
+<ul><li><strong>Adjust for confounders</strong> (things that affect both X and Y and happen before X).</li><li><strong>Do not adjust for mediators</strong> (things X changes on the way to Y) if you want the total effect.</li><li><strong>Do not adjust for colliders</strong> (things caused by both X and Y). Filtering on them creates a false link. Example: looking only at customers who contacted support, where both a bug and a big order can cause contact.</li></ul>
+<h2 id="designs-that-get-closer-to-the-cause">Designs that get closer to the cause</h2>
+<p>From strongest to weakest, with the assumption each one rests on:</p>
+<div class="table"><table><thead><tr><th>Design</th><th>Idea</th><th>Key assumption to check</th></tr></thead><tbody><tr><td>Randomized experiment</td><td>Chance decides who gets X</td><td>Randomization and logging worked</td></tr><tr><td>Difference in differences</td><td>Compare change over time in a treated group to an untreated one</td><td>Both groups were on parallel paths before</td></tr><tr><td>Regression discontinuity</td><td>Compare units just above and below a cut-off that decides X</td><td>Units cannot game the cut-off</td></tr><tr><td>Interrupted time series</td><td>Look for a break in a long, stable series at the change</td><td>Nothing else changed at that moment</td></tr><tr><td>Matching or regression adjustment</td><td>Compare similar units with and without X</td><td>All important confounders are measured</td></tr><tr><td>Simple before and after</td><td>Compare the period before X to the period after</td><td>Usually too weak alone</td></tr></tbody></table></div>
+<p>If the stakes are high and a randomized test is possible, recommend it before any of the others.</p>
+<h2 id="match-the-words-to-the-evidence">Match the words to the evidence</h2>
+<div class="table"><table><thead><tr><th>Evidence</th><th>Fair wording</th></tr></thead><tbody><tr><td>Correlation only</td><td>&quot;X and Y move together&quot; / &quot;is associated with&quot;</td></tr><tr><td>Adjusted observational analysis</td><td>&quot;After accounting for A and B, X is associated with ...&quot;</td></tr><tr><td>Quasi-experiment with checks passed</td><td>&quot;The evidence suggests X increased Y by about ...&quot;</td></tr><tr><td>Randomized experiment</td><td>&quot;X caused an increase in Y of ... (interval ...)&quot;</td></tr></tbody></table></div>
+<h2 id="deliver">Deliver</h2>
+<ul><li>The claim, restated.</li><li>Each alternative explanation with a verdict: ruled out, possible, or likely, and why.</li><li>The strongest design available with the current data, and one that would settle it.</li><li>Rewritten wording for the report.</li></ul>
+<p>If the claim is going into a decision with real money or people at stake, tell the user plainly how strong the evidence is, and do not soften a weak result to fit what they hoped.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/data-analysis-skills --skill causal-claim-check</code></pre><p>Or copy the <code>skills/causal-claim-check</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#spot-the-claim">Spot the claim</a></li><li><a href="#run-the-alternatives">Run the alternatives</a></li><li><a href="#simpson-s-paradox">Simpson's paradox</a></li><li><a href="#sketch-the-causal-picture">Sketch the causal picture</a></li><li><a href="#designs-that-get-closer-to-the-cause">Designs that get closer to the cause</a></li><li><a href="#match-the-words-to-the-evidence">Match the words to the evidence</a></li><li><a href="#deliver">Deliver</a></li></ul></div>
+<div class="box"><h2>More Data Analysis Skills</h2><ul><li><a href="../ab-test-readout/">Read Out an A/B Test Result</a></li><li><a href="../analysis-question-framing/">Frame an Analysis Question</a></li><li><a href="../dataset-provenance-check/">Check Where a Dataset Came From</a></li><li><a href="../exploratory-analysis-plan/">Explore a Dataset With a Plan</a></li><li><a href="../findings-report-writing/">Write Up Findings Honestly</a></li><li><a href="../honest-chart-design/">Make Charts That Tell the Truth</a></li><li><a href="../hypothesis-test-chooser/">Choose and Run a Statistical Test</a></li><li><a href="../messy-data-cleaning/">Clean a Messy Table Without Losing the Truth</a></li><li><a href="../metric-definition-spec/">Define a Metric Precisely</a></li><li><a href="../missing-data-handling/">Handle Missing Values</a></li><li><a href="../outlier-investigation/">Investigate Outliers Before Removing Them</a></li><li><a href="../personal-data-safe-analysis/">Analyze Data That Contains Personal Information</a></li><li><a href="../sample-size-planner/">Plan the Sample Size Before a Test</a></li><li><a href="../spreadsheet-error-audit/">Audit a Spreadsheet for Errors</a></li><li><a href="../sql-query-sanity-check/">Sanity-Check an Analysis SQL Query</a></li><li><a href="../survey-results-analysis/">Analyze Survey Results Fairly</a></li><li><a href="../trend-and-seasonality-check/">Tell a Real Trend From Noise and Season</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

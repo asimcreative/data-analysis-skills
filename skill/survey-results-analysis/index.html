@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyze Survey Results Fairly: free agent skill | Data Analysis Skills</title>
+<meta name="description" content="Analyzes survey responses fairly by checking the question wording, who was invited and who answered, handling rating scales, multi-select questions and...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/data-analysis-skills/skill/survey-results-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Analysis Skills">
+<meta property="og:title" content="Analyze Survey Results Fairly: free agent skill | Data Analysis Skills">
+<meta property="og:description" content="Analyzes survey responses fairly by checking the question wording, who was invited and who answered, handling rating scales, multi-select questions and open-ended comments, applying weights only with...">
+<meta property="og:url" content="https://asimcreative.github.io/data-analysis-skills/skill/survey-results-analysis/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/data-analysis-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Analyze Survey Results Fairly","name":"Analyze Survey Results Fairly","description":"Analyzes survey responses fairly by checking the question wording, who was invited and who answered, handling rating scales, multi-select questions and open-ended comments, applying weights only with known population totals, giving honest margins of error and protecting small groups. Use when someone shares survey results, customer feedback or a questionnaire export, asks what percent agree, how to analyze Likert scale data, or how to code open-ended answers.","url":"https://asimcreative.github.io/data-analysis-skills/skill/survey-results-analysis/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"survey results analysis, data-analysis, data-science, statistics, data-cleaning, exploratory-data-analysis","isPartOf":{"@type":"CreativeWork","name":"Data Analysis Skills","url":"https://asimcreative.github.io/data-analysis-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/data-analysis-skills/skill/survey-results-analysis/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Analysis Skills","item":"https://asimcreative.github.io/data-analysis-skills/"},{"@type":"ListItem","position":2,"name":"Analyze Survey Results Fairly","item":"https://asimcreative.github.io/data-analysis-skills/skill/survey-results-analysis/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Data Analysis Skills</a> / Analyze Survey Results Fairly</nav>
+<h1>Analyze Survey Results Fairly</h1>
+<p>Analyzes survey responses fairly by checking the question wording, who was invited and who answered, handling rating scales, multi-select questions and open-ended comments, applying weights only with known population totals, giving honest margins of error and protecting small groups. Use when someone shares survey results, customer feedback or a questionnaire export, asks what percent agree, how to analyze Likert scale data, or how to code open-ended answers.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/data-analysis-skills/blob/main/skills/survey-results-analysis/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>A survey tells you what the people who answered said, to the questions as they were worded. Every step from there to &quot;our customers think&quot; needs care. This skill reads the instrument first, checks who is speaking, then summarizes answers in ways that do not overstate them.</p>
+<h2 id="read-the-instrument-before-the-numbers">Read the instrument before the numbers</h2>
+<p>Get the questionnaire as respondents saw it.</p>
+<ul><li><strong>Exact wording.</strong> Leading or loaded wording (&quot;How much did you enjoy...&quot;) shifts answers. Quote the wording in the report.</li><li><strong>Answer options.</strong> Was there a neutral point, a &quot;don't know&quot;, an &quot;other&quot;? Were options in a fixed order? Early options tend to get picked more in some formats.</li><li><strong>Question order.</strong> Earlier questions can colour later ones.</li><li><strong>Logic.</strong> Which questions were shown only to some people? Those percentages have a smaller base.</li><li><strong>Required or optional.</strong> Required questions can produce careless answers; optional ones produce gaps.</li><li><strong>Mode and timing.</strong> Online, phone, in person, in-app after a purchase. Each reaches different people.</li></ul>
+<h2 id="who-answered">Who answered</h2>
+<ul><li><strong>Invited versus answered.</strong> Get both counts. The response rate alone does not prove bias, but a low one means you must check who answered.</li><li><strong>Compare respondents to the population</strong> on what you know about both (region, plan, tenure, age). Big gaps signal that the result may not carry over.</li><li><strong>Self-selection.</strong> Open links and feedback widgets attract people with strong views, often negative or very positive.</li><li><strong>Speeders and straight-liners.</strong> Very fast completions and the same answer to every item in a grid may be low-effort responses. Agree a rule with the user before removing any, and report how many were removed.</li></ul>
+<h2 id="weighting">Weighting</h2>
+<p>Weighting makes the sample match the population on chosen traits. Use it only when you have trusted population totals for those traits.</p>
+<ul><li>Weight on a few traits that relate to both answering and the answers.</li><li>Check the spread of weights. A few people with very large weights make results unstable. Report the effective sample size, which falls as weights grow uneven.</li><li>Weighting fixes imbalance on the traits you weighted on. It does not fix bias when the reason people did not answer is linked to their views in ways those traits do not capture.</li><li>Show weighted and unweighted results for the main questions.</li></ul>
+<h2 id="rating-scales">Rating scales</h2>
+<p>For agree-disagree or 1 to 5 style items:</p>
+<ul><li>Show the full distribution of answers first. Two groups with the same average can have very different spreads.</li><li>&quot;Top 2 box&quot; (share choosing the two highest options) is easy to read. Say which options it includes.</li><li>Averages of ordered categories assume equal steps between options. Many analysts report them anyway; if you do, also show the distribution, and prefer rank-based tests for comparisons.</li><li>Keep &quot;don't know&quot; and &quot;not applicable&quot; out of the scale, and report their share separately.</li></ul>
+<h2 id="multi-select-and-open-ended-questions">Multi-select and open-ended questions</h2>
+<ul><li><strong>Multi-select.</strong> Percents can add to more than 100%. Say whether the base is respondents or responses.</li><li><strong>Open-ended.</strong> Build a codebook: short labels, a definition and an example quote for each. Code a sample, refine the codebook, then code all. If two people code independently, compare their agreement and settle differences. Report counts per theme, with a few short quotes that show the range of views, not just the most vivid ones.</li></ul>
+<h2 id="margin-of-error-honestly">Margin of error, honestly</h2>
+<p>For a proportion from a simple random sample, an approximate 95% margin of error is <code>1.96 * sqrt(p * (1 - p) / n)</code>.</p>
+<pre><code class="language-python">import math
+
+def margin_of_error(p, n, z=1.96):
+    return z * math.sqrt(p * (1 - p) / n)
+
+# Hypothetical: 62% agree, 400 respondents
+print(f&quot;+/- {margin_of_error(0.62, 400):.1%}&quot;)</code></pre>
+<ul><li>It covers random sampling error only. It says nothing about bias from who answered or how questions were worded.</li><li>With weights, use the effective sample size instead of the raw count.</li><li>For opt-in samples that were not randomly drawn, a margin of error in the usual sense does not apply. Say so rather than printing one.</li><li>Subgroup margins are wider. A 5-point gap between two small subgroups is often within noise.</li></ul>
+<h2 id="protect-respondents">Protect respondents</h2>
+<ul><li>Do not try to identify individual respondents, and do not link answers to names unless respondents were told and agreed.</li><li>Suppress or merge results for very small groups so no one can be singled out. Agree the minimum group size with the user and their policy.</li><li>Remove names, emails and identifying details from quotes before sharing.</li></ul>
+<h2 id="report-structure">Report structure</h2>
+<ol><li>Who was asked, how, when, how many answered, and how they compare to the population.</li><li>Main findings, each with the exact question wording, the base, and the margin where it applies.</li><li>Differences between groups, only where the gap is larger than noise.</li><li>Themes from open-ended answers with counts and sample quotes.</li><li>Limits: coverage, response bias, wording issues.</li></ol>
+<p>Share the report with the user for review before it goes to respondents, staff or the public.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/data-analysis-skills --skill survey-results-analysis</code></pre><p>Or copy the <code>skills/survey-results-analysis</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#read-the-instrument-before-the-numbers">Read the instrument before the numbers</a></li><li><a href="#who-answered">Who answered</a></li><li><a href="#weighting">Weighting</a></li><li><a href="#rating-scales">Rating scales</a></li><li><a href="#multi-select-and-open-ended-questions">Multi-select and open-ended questions</a></li><li><a href="#margin-of-error-honestly">Margin of error, honestly</a></li><li><a href="#protect-respondents">Protect respondents</a></li><li><a href="#report-structure">Report structure</a></li></ul></div>
+<div class="box"><h2>More Data Analysis Skills</h2><ul><li><a href="../ab-test-readout/">Read Out an A/B Test Result</a></li><li><a href="../analysis-question-framing/">Frame an Analysis Question</a></li><li><a href="../causal-claim-check/">Check a Cause-and-Effect Claim</a></li><li><a href="../dataset-provenance-check/">Check Where a Dataset Came From</a></li><li><a href="../exploratory-analysis-plan/">Explore a Dataset With a Plan</a></li><li><a href="../findings-report-writing/">Write Up Findings Honestly</a></li><li><a href="../honest-chart-design/">Make Charts That Tell the Truth</a></li><li><a href="../hypothesis-test-chooser/">Choose and Run a Statistical Test</a></li><li><a href="../messy-data-cleaning/">Clean a Messy Table Without Losing the Truth</a></li><li><a href="../metric-definition-spec/">Define a Metric Precisely</a></li><li><a href="../missing-data-handling/">Handle Missing Values</a></li><li><a href="../outlier-investigation/">Investigate Outliers Before Removing Them</a></li><li><a href="../personal-data-safe-analysis/">Analyze Data That Contains Personal Information</a></li><li><a href="../sample-size-planner/">Plan the Sample Size Before a Test</a></li><li><a href="../spreadsheet-error-audit/">Audit a Spreadsheet for Errors</a></li><li><a href="../sql-query-sanity-check/">Sanity-Check an Analysis SQL Query</a></li><li><a href="../trend-and-seasonality-check/">Tell a Real Trend From Noise and Season</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

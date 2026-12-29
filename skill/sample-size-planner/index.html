@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan the Sample Size Before a Test: free agent skill | Data Analysis Skills</title>
+<meta name="description" content="Works out how many people, orders or observations a test or study needs before it starts, from the baseline rate or spread, the smallest effect worth...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/data-analysis-skills/skill/sample-size-planner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Analysis Skills">
+<meta property="og:title" content="Plan the Sample Size Before a Test: free agent skill | Data Analysis Skills">
+<meta property="og:description" content="Works out how many people, orders or observations a test or study needs before it starts, from the baseline rate or spread, the smallest effect worth detecting, the significance level and the power,...">
+<meta property="og:url" content="https://asimcreative.github.io/data-analysis-skills/skill/sample-size-planner/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/data-analysis-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Plan the Sample Size Before a Test","name":"Plan the Sample Size Before a Test","description":"Works out how many people, orders or observations a test or study needs before it starts, from the baseline rate or spread, the smallest effect worth detecting, the significance level and the power, and turns that into a run time from real traffic. Use when someone asks how big a sample they need, how long to run an A/B test, what minimum detectable effect is, whether their survey or test is big enough, or what statistical power means.","url":"https://asimcreative.github.io/data-analysis-skills/skill/sample-size-planner/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"sample size planner, data-analysis, data-science, statistics, data-cleaning, exploratory-data-analysis","isPartOf":{"@type":"CreativeWork","name":"Data Analysis Skills","url":"https://asimcreative.github.io/data-analysis-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/data-analysis-skills/skill/sample-size-planner/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Analysis Skills","item":"https://asimcreative.github.io/data-analysis-skills/"},{"@type":"ListItem","position":2,"name":"Plan the Sample Size Before a Test","item":"https://asimcreative.github.io/data-analysis-skills/skill/sample-size-planner/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Data Analysis Skills</a> / Plan the Sample Size Before a Test</nav>
+<h1>Plan the Sample Size Before a Test</h1>
+<p>Works out how many people, orders or observations a test or study needs before it starts, from the baseline rate or spread, the smallest effect worth detecting, the significance level and the power, and turns that into a run time from real traffic. Use when someone asks how big a sample they need, how long to run an A/B test, what minimum detectable effect is, whether their survey or test is big enough, or what statistical power means.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/data-analysis-skills/blob/main/skills/sample-size-planner/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>A test that is too small cannot tell a real effect from noise, and its &quot;no difference&quot; result is worthless. A test that is far too large wastes time and traffic. The size depends on four inputs that the user must choose, not on a rule of thumb. This skill gathers those inputs, computes the size, converts it to calendar time, and explains the trade-offs.</p>
+<h2 id="the-four-inputs">The four inputs</h2>
+<ol><li><strong>Baseline.</strong> For a yes-or-no outcome, the current rate (say 3% of visitors buy). For a numeric outcome, the current standard deviation. Get it from recent, comparable data, not from a hopeful guess.</li><li><strong>Smallest effect worth detecting.</strong> The minimum detectable effect: the smallest change that would justify acting on. This is a business judgement. Ask the user what lift would make the change worth its cost.</li><li><strong>Significance level.</strong> The false positive rate you accept, commonly 5% two-sided.</li><li><strong>Power.</strong> The chance of detecting the effect if it truly is that size, commonly 80%; 90% for costly decisions.</li></ol>
+<p>Also confirm the <strong>unit</strong> (user, account, store) and the <strong>split</strong> between groups.</p>
+<h2 id="compute-it">Compute it</h2>
+<p>The standard normal-approximation formulas, using only the Python standard library:</p>
+<pre><code class="language-python">from math import ceil, sqrt
+from statistics import NormalDist
+
+def n_per_group_proportions(p1, p2, alpha=0.05, power=0.8):
+    &quot;&quot;&quot;Units per group to detect a change from rate p1 to rate p2.&quot;&quot;&quot;
+    z_a = NormalDist().inv_cdf(1 - alpha / 2)
+    z_b = NormalDist().inv_cdf(power)
+    p_bar = (p1 + p2) / 2
+    top = z_a * sqrt(2 * p_bar * (1 - p_bar)) + z_b * sqrt(p1 * (1 - p1) + p2 * (1 - p2))
+    return ceil(top ** 2 / (p1 - p2) ** 2)
+
+def n_per_group_means(sd, diff, alpha=0.05, power=0.8):
+    &quot;&quot;&quot;Units per group to detect a difference in means, equal spread assumed.&quot;&quot;&quot;
+    z_a = NormalDist().inv_cdf(1 - alpha / 2)
+    z_b = NormalDist().inv_cdf(power)
+    return ceil(2 * (z_a + z_b) ** 2 * sd ** 2 / diff ** 2)
+
+print(n_per_group_proportions(0.03, 0.033))  # baseline 3%, detect a 10% relative lift
+print(n_per_group_means(sd=20, diff=5))</code></pre>
+<p>With these hypothetical inputs, the first line gives about 53,200 visitors per group and the second about 250 per group. Rerun with the user's own numbers.</p>
+<h2 id="how-the-inputs-pull-on-the-size">How the inputs pull on the size</h2>
+<ul><li><strong>Halving the effect</strong> you want to detect roughly quadruples the sample. This is the lever that matters most.</li><li><strong>Low baseline rates</strong> need much larger samples for the same relative lift.</li><li><strong>Higher power</strong> or a <strong>stricter significance level</strong> both raise the size.</li><li><strong>Uneven splits</strong> (90/10) need more total units than 50/50 for the same power.</li><li><strong>Clustered units</strong> (randomizing stores but measuring customers) need more, because customers in one store are alike. Inflate the size using the design effect, which depends on cluster size and how alike units within a cluster are, or ask a statistician.</li></ul>
+<h2 id="turn-it-into-calendar-time">Turn it into calendar time</h2>
+<ol><li>Take the total units needed (per group times the number of groups).</li><li>Divide by eligible units per day, from real recent traffic, counting only those who would enter the test.</li><li>Round up to whole weeks, so every weekday is covered equally. Many teams also set a minimum of one or two full weeks to see past novelty.</li><li>If the run time is too long, discuss options with the user: test a bolder change (bigger expected effect), use a metric closer to the change, accept lower power, or decide not to test.</li></ol>
+<p>Do not plan to stop early when results look good. If early stopping is needed, choose a sequential testing method before launch.</p>
+<h2 id="surveys-and-estimates">Surveys and estimates</h2>
+<p>When the goal is to estimate one proportion rather than compare two, the question becomes how precise the estimate must be. For a simple random sample, the size for a margin of error <code>m</code> at 95% is about <code>1.96^2 * p * (1 - p) / m^2</code>. Using <code>p = 0.5</code> gives the most cautious size. For small populations a finite-population correction lowers it. Remember that the response rate determines how many people you must invite, and that bias from who answers is not fixed by a larger sample.</p>
+<h2 id="traps">Traps</h2>
+<ul><li><strong>Choosing the effect size to fit the traffic.</strong> Saying &quot;we can detect 15%&quot; because that is what the traffic allows, when 3% is what matters, just guarantees an inconclusive test. State the real minimum and the honest run time.</li><li><strong>Post-hoc power.</strong> Computing power after a test from the observed effect adds nothing beyond the p-value. Use the confidence interval to say what the test could rule out.</li><li><strong>Baseline from a different season</strong> or a different population than the test will see.</li><li><strong>Ignoring multiple metrics or groups.</strong> If several primary comparisons will be tested with a correction, the size must be computed at the corrected level.</li></ul>
+<h2 id="deliver-to-the-user">Deliver to the user</h2>
+<pre><code class="language-text">Outcome and unit:     &lt;metric&gt;, randomized by &lt;unit&gt;
+Baseline:             &lt;rate or sd&gt;, from &lt;source and period&gt;
+Minimum effect:       &lt;absolute and relative&gt;, chosen because &lt;reason&gt;
+Alpha / power:        &lt;0.05 two-sided&gt; / &lt;0.8&gt;
+Size needed:          &lt;n per group&gt;, &lt;total&gt;
+Eligible traffic:     &lt;units per day&gt;
+Run time:             &lt;days, rounded to whole weeks&gt;
+Risks:                &lt;clustering, seasonality, other tests&gt;</code></pre>
+<p>Ask the user to confirm the minimum effect and run time before anything is launched. The decision to start a test, and any change to live traffic, belongs to them.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/data-analysis-skills --skill sample-size-planner</code></pre><p>Or copy the <code>skills/sample-size-planner</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#the-four-inputs">The four inputs</a></li><li><a href="#compute-it">Compute it</a></li><li><a href="#how-the-inputs-pull-on-the-size">How the inputs pull on the size</a></li><li><a href="#turn-it-into-calendar-time">Turn it into calendar time</a></li><li><a href="#surveys-and-estimates">Surveys and estimates</a></li><li><a href="#traps">Traps</a></li><li><a href="#deliver-to-the-user">Deliver to the user</a></li></ul></div>
+<div class="box"><h2>More Data Analysis Skills</h2><ul><li><a href="../ab-test-readout/">Read Out an A/B Test Result</a></li><li><a href="../analysis-question-framing/">Frame an Analysis Question</a></li><li><a href="../causal-claim-check/">Check a Cause-and-Effect Claim</a></li><li><a href="../dataset-provenance-check/">Check Where a Dataset Came From</a></li><li><a href="../exploratory-analysis-plan/">Explore a Dataset With a Plan</a></li><li><a href="../findings-report-writing/">Write Up Findings Honestly</a></li><li><a href="../honest-chart-design/">Make Charts That Tell the Truth</a></li><li><a href="../hypothesis-test-chooser/">Choose and Run a Statistical Test</a></li><li><a href="../messy-data-cleaning/">Clean a Messy Table Without Losing the Truth</a></li><li><a href="../metric-definition-spec/">Define a Metric Precisely</a></li><li><a href="../missing-data-handling/">Handle Missing Values</a></li><li><a href="../outlier-investigation/">Investigate Outliers Before Removing Them</a></li><li><a href="../personal-data-safe-analysis/">Analyze Data That Contains Personal Information</a></li><li><a href="../spreadsheet-error-audit/">Audit a Spreadsheet for Errors</a></li><li><a href="../sql-query-sanity-check/">Sanity-Check an Analysis SQL Query</a></li><li><a href="../survey-results-analysis/">Analyze Survey Results Fairly</a></li><li><a href="../trend-and-seasonality-check/">Tell a Real Trend From Noise and Season</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

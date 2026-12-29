@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanity-Check an Analysis SQL Query: free agent skill | Data Analysis Skills</title>
+<meta name="description" content="Reviews an analysis SQL query for the mistakes that give wrong numbers without any error, such as join fan-out, LEFT JOIN turned into INNER JOIN by a WHERE...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/data-analysis-skills/skill/sql-query-sanity-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Analysis Skills">
+<meta property="og:title" content="Sanity-Check an Analysis SQL Query: free agent skill | Data Analysis Skills">
+<meta property="og:description" content="Reviews an analysis SQL query for the mistakes that give wrong numbers without any error, such as join fan-out, LEFT JOIN turned into INNER JOIN by a WHERE filter, NULL traps with NOT IN and COUNT,...">
+<meta property="og:url" content="https://asimcreative.github.io/data-analysis-skills/skill/sql-query-sanity-check/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/data-analysis-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Sanity-Check an Analysis SQL Query","name":"Sanity-Check an Analysis SQL Query","description":"Reviews an analysis SQL query for the mistakes that give wrong numbers without any error, such as join fan-out, LEFT JOIN turned into INNER JOIN by a WHERE filter, NULL traps with NOT IN and COUNT, date boundary errors, time zones, integer division and DISTINCT used as a patch. Use when someone writes or shares a SQL query for a report, when a query result looks too high or too low, or before a number from SQL goes into a decision.","url":"https://asimcreative.github.io/data-analysis-skills/skill/sql-query-sanity-check/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"sql query sanity check, data-analysis, data-science, statistics, data-cleaning, exploratory-data-analysis","isPartOf":{"@type":"CreativeWork","name":"Data Analysis Skills","url":"https://asimcreative.github.io/data-analysis-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/data-analysis-skills/skill/sql-query-sanity-check/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Analysis Skills","item":"https://asimcreative.github.io/data-analysis-skills/"},{"@type":"ListItem","position":2,"name":"Sanity-Check an Analysis SQL Query","item":"https://asimcreative.github.io/data-analysis-skills/skill/sql-query-sanity-check/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Data Analysis Skills</a> / Sanity-Check an Analysis SQL Query</nav>
+<h1>Sanity-Check an Analysis SQL Query</h1>
+<p>Reviews an analysis SQL query for the mistakes that give wrong numbers without any error, such as join fan-out, LEFT JOIN turned into INNER JOIN by a WHERE filter, NULL traps with NOT IN and COUNT, date boundary errors, time zones, integer division and DISTINCT used as a patch. Use when someone writes or shares a SQL query for a report, when a query result looks too high or too low, or before a number from SQL goes into a decision.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/data-analysis-skills/blob/main/skills/sql-query-sanity-check/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>The worst SQL bugs do not raise errors. The query runs, returns a tidy number, and the number is wrong. This skill reads a query the way a careful reviewer does, step by step, checking the grain at each stage and testing the result against something known.</p>
+<h2 id="safety-first">Safety first</h2>
+<ul><li>Analysis queries should only read. If a query contains <code>UPDATE</code>, <code>DELETE</code>, <code>INSERT</code>, <code>DROP</code>, <code>TRUNCATE</code> or <code>ALTER</code>, stop and ask the user before running anything.</li><li>On a production database, ask before running heavy queries. Add a <code>LIMIT</code> while developing, filter to a short date range, and prefer a replica or warehouse copy if one exists.</li><li>Some warehouses bill by data scanned. Ask the user about cost limits before running a wide query on a large table.</li></ul>
+<h2 id="read-it-stage-by-stage">Read it stage by stage</h2>
+<p>Break the query into its parts (each CTE or subquery) and for each one write:</p>
+<ol><li><strong>Grain.</strong> What does one row of this stage represent?</li><li><strong>Expected rows.</strong> Roughly how many rows should it return?</li><li><strong>Key.</strong> Which columns should be unique here?</li></ol>
+<p>Then run each stage on its own and check those three. Most problems show up at the first stage where the grain is not what you expected.</p>
+<h2 id="join-fan-out">Join fan-out</h2>
+<p>Joining to a table where the key is not unique multiplies rows. Sums and counts then inflate.</p>
+<pre><code class="language-sql">-- Check that the join key is unique on the side you expect
+SELECT customer_id, COUNT(*) AS n
+FROM customers
+GROUP BY customer_id
+HAVING COUNT(*) &gt; 1;
+
+-- Compare row counts before and after the join
+SELECT COUNT(*) FROM orders;
+SELECT COUNT(*) FROM orders o JOIN customers c ON c.customer_id = o.customer_id;</code></pre>
+<p>If the joined count is higher than expected, aggregate the many side first, then join. Joining two one-to-many tables to the same parent (orders and support tickets to customers) creates a cross product per customer: aggregate each separately.</p>
+<h2 id="left-join-quietly-becoming-inner-join">LEFT JOIN quietly becoming INNER JOIN</h2>
+<p>A filter on the right-hand table in <code>WHERE</code> removes the rows where the join found nothing, so the LEFT JOIN behaves like an INNER JOIN.</p>
+<pre><code class="language-sql">-- Drops customers with no 2024 orders, which is probably not intended
+SELECT c.customer_id, COUNT(o.order_id) AS orders_2024
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id
+WHERE o.order_date &gt;= DATE '2024-01-01'
+GROUP BY c.customer_id;
+
+-- Keeps every customer, with 0 for those without orders
+SELECT c.customer_id, COUNT(o.order_id) AS orders_2024
+FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.customer_id
+ AND o.order_date &gt;= DATE '2024-01-01'
+GROUP BY c.customer_id;</code></pre>
+<h2 id="null-traps">NULL traps</h2>
+<ul><li><code>WHERE x = NULL</code> is never true. Use <code>IS NULL</code>.</li><li><code>NOT IN (subquery)</code> returns no rows at all if the subquery returns any NULL. Use <code>NOT EXISTS</code> instead.</li><li><code>COUNT(column)</code> skips NULLs; <code>COUNT(*)</code> counts rows. Be sure which you mean.</li><li><code>AVG</code>, <code>SUM</code>, <code>MIN</code> and <code>MAX</code> ignore NULLs. An average over a column with many NULLs is an average over fewer rows.</li><li><code>col &lt;&gt; 'x'</code> excludes rows where <code>col</code> is NULL. Add <code>OR col IS NULL</code> if those rows should stay.</li><li>Concatenating with NULL often gives NULL, depending on the database.</li></ul>
+<h2 id="dates-and-time">Dates and time</h2>
+<ul><li><strong>BETWEEN with timestamps.</strong> <code>BETWEEN '2024-01-01' AND '2024-01-31'</code> misses everything after midnight on the 31st. Use a half-open range: <code>&gt;= '2024-01-01' AND &lt; '2024-02-01'</code>.</li><li><strong>Time zones.</strong> Find out whether timestamps are stored in local time or a universal standard, and which zone the report should use. A day boundary in the wrong zone moves orders between days and months.</li><li><strong>Week start.</strong> Databases and settings differ on whether weeks start on Sunday or Monday. Check the function's documentation for your database.</li><li><strong>Incomplete periods.</strong> A query for &quot;this month&quot; run mid-month compared to a full previous month will always look like a drop.</li></ul>
+<h2 id="arithmetic">Arithmetic</h2>
+<ul><li>Some databases do integer division when both operands are integers, so <code>5 / 2</code> gives <code>2</code>. Multiply by <code>1.0</code> or cast first. Check your database's rules.</li><li>Dividing by a value that can be zero: wrap the divisor in <code>NULLIF(x, 0)</code>.</li><li>Rounding before summing gives a different total than summing before rounding. Round last.</li></ul>
+<h2 id="distinct-as-a-patch">DISTINCT as a patch</h2>
+<p>If <code>SELECT DISTINCT</code> or <code>COUNT(DISTINCT ...)</code> was added &quot;because there were duplicates&quot;, find where the duplicates come from. Usually it is a fan-out join. DISTINCT hides the symptom in counts but sums of amounts stay inflated.</p>
+<h2 id="prove-the-number">Prove the number</h2>
+<ul><li>Compare the result to a trusted figure: a finance report, an admin panel, last month's approved number.</li><li>Hand-check a few rows: pick three customers and compute their values manually from the raw tables.</li><li>Run an edge case: a customer with no orders, an order on the last second of the month.</li><li>Check that segment results add up to the total.</li></ul>
+<h2 id="report-back">Report back</h2>
+<p>Give the user a short review: each problem found, the line it is on, why it changes the number, and the corrected SQL. If the corrected result differs from what was used before, show both numbers and say how much the old one was off.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/data-analysis-skills --skill sql-query-sanity-check</code></pre><p>Or copy the <code>skills/sql-query-sanity-check</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#safety-first">Safety first</a></li><li><a href="#read-it-stage-by-stage">Read it stage by stage</a></li><li><a href="#join-fan-out">Join fan-out</a></li><li><a href="#left-join-quietly-becoming-inner-join">LEFT JOIN quietly becoming INNER JOIN</a></li><li><a href="#null-traps">NULL traps</a></li><li><a href="#dates-and-time">Dates and time</a></li><li><a href="#arithmetic">Arithmetic</a></li><li><a href="#distinct-as-a-patch">DISTINCT as a patch</a></li><li><a href="#prove-the-number">Prove the number</a></li><li><a href="#report-back">Report back</a></li></ul></div>
+<div class="box"><h2>More Data Analysis Skills</h2><ul><li><a href="../ab-test-readout/">Read Out an A/B Test Result</a></li><li><a href="../analysis-question-framing/">Frame an Analysis Question</a></li><li><a href="../causal-claim-check/">Check a Cause-and-Effect Claim</a></li><li><a href="../dataset-provenance-check/">Check Where a Dataset Came From</a></li><li><a href="../exploratory-analysis-plan/">Explore a Dataset With a Plan</a></li><li><a href="../findings-report-writing/">Write Up Findings Honestly</a></li><li><a href="../honest-chart-design/">Make Charts That Tell the Truth</a></li><li><a href="../hypothesis-test-chooser/">Choose and Run a Statistical Test</a></li><li><a href="../messy-data-cleaning/">Clean a Messy Table Without Losing the Truth</a></li><li><a href="../metric-definition-spec/">Define a Metric Precisely</a></li><li><a href="../missing-data-handling/">Handle Missing Values</a></li><li><a href="../outlier-investigation/">Investigate Outliers Before Removing Them</a></li><li><a href="../personal-data-safe-analysis/">Analyze Data That Contains Personal Information</a></li><li><a href="../sample-size-planner/">Plan the Sample Size Before a Test</a></li><li><a href="../spreadsheet-error-audit/">Audit a Spreadsheet for Errors</a></li><li><a href="../survey-results-analysis/">Analyze Survey Results Fairly</a></li><li><a href="../trend-and-seasonality-check/">Tell a Real Trend From Noise and Season</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell a Real Trend From Noise and Season: free agent skill | Data Analysis Skills</title>
+<meta name="description" content="Tells a real trend apart from seasonality, calendar effects, incomplete periods, late-arriving data, base effects and noise in time series such as daily...">
+<meta name="author" content="Muhammad Asim Saleem">
+<link rel="canonical" href="https://asimcreative.github.io/data-analysis-skills/skill/trend-and-seasonality-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Data Analysis Skills">
+<meta property="og:title" content="Tell a Real Trend From Noise and Season: free agent skill | Data Analysis Skills">
+<meta property="og:description" content="Tells a real trend apart from seasonality, calendar effects, incomplete periods, late-arriving data, base effects and noise in time series such as daily sales, weekly sign-ups or monthly traffic,...">
+<meta property="og:url" content="https://asimcreative.github.io/data-analysis-skills/skill/trend-and-seasonality-check/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="sitemap" type="application/xml" href="https://asimcreative.github.io/data-analysis-skills/sitemap.xml">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Tell a Real Trend From Noise and Season","name":"Tell a Real Trend From Noise and Season","description":"Tells a real trend apart from seasonality, calendar effects, incomplete periods, late-arriving data, base effects and noise in time series such as daily sales, weekly sign-ups or monthly traffic, using like-for-like comparisons, smoothing and decomposition. Use when someone asks whether a metric is really going up or down, why this month looks worse, how to compare periods, or how to remove seasonality from a chart.","url":"https://asimcreative.github.io/data-analysis-skills/skill/trend-and-seasonality-check/","author":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"publisher":{"@type":"Person","name":"Muhammad Asim Saleem","url":"https://www.asimsaleem.dev"},"inLanguage":"en","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"keywords":"trend and seasonality check, data-analysis, data-science, statistics, data-cleaning, exploratory-data-analysis","isPartOf":{"@type":"CreativeWork","name":"Data Analysis Skills","url":"https://asimcreative.github.io/data-analysis-skills/"},"mainEntityOfPage":"https://asimcreative.github.io/data-analysis-skills/skill/trend-and-seasonality-check/"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Analysis Skills","item":"https://asimcreative.github.io/data-analysis-skills/"},{"@type":"ListItem","position":2,"name":"Tell a Real Trend From Noise and Season","item":"https://asimcreative.github.io/data-analysis-skills/skill/trend-and-seasonality-check/"}]}]</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Data Analysis Skills</a> / Tell a Real Trend From Noise and Season</nav>
+<h1>Tell a Real Trend From Noise and Season</h1>
+<p>Tells a real trend apart from seasonality, calendar effects, incomplete periods, late-arriving data, base effects and noise in time series such as daily sales, weekly sign-ups or monthly traffic, using like-for-like comparisons, smoothing and decomposition. Use when someone asks whether a metric is really going up or down, why this month looks worse, how to compare periods, or how to remove seasonality from a chart.</p>
+<div class="actions"><a class="btn" href="https://github.com/asimcreative/data-analysis-skills/blob/main/skills/trend-and-seasonality-check/SKILL.md">SKILL.md on GitHub</a><a class="btn ghost" href="../../">All 18 skills</a></div>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<article class="skill">
+<p>&quot;Sales dropped 12% this month&quot; is often not a drop at all. The month had fewer weekends, a holiday moved, the data for the last three days has not landed yet, or last month had a one-off spike. This skill checks the usual calendar and data effects before anyone reads a trend into a time series.</p>
+<h2 id="get-the-series-right-first">Get the series right first</h2>
+<ul><li><strong>Pick the grain.</strong> Daily data shows weekly cycles and noise; monthly data hides them. Look at both before choosing.</li><li><strong>Check completeness.</strong> Is the latest period finished? A month to date compared with a full month always looks like a fall. Compare the same number of days, or wait.</li><li><strong>Check data lag.</strong> Many sources fill in records late (refunds, offline sales, ad conversions). Ask the data owner how long data takes to settle, and grey out or exclude unsettled periods.</li><li><strong>Check the time zone</strong> that defines a day. Shifting it moves activity across day and month boundaries.</li><li><strong>Mark known events</strong> on the chart: launches, price changes, campaigns, outages, tracking changes.</li></ul>
+<h2 id="calendar-effects-to-rule-out">Calendar effects to rule out</h2>
+<ul><li><strong>Day of week.</strong> Many businesses have strong weekly cycles. A month with five Saturdays can look better than one with four.</li><li><strong>Month length.</strong> February is shorter. Compare daily averages, or per working day, rather than raw monthly totals.</li><li><strong>Moving holidays.</strong> Holidays tied to lunar or religious calendars fall on different dates each year, so the same month can contain the holiday one year and miss it the next. Check the actual dates for the user's country and years in an official calendar.</li><li><strong>Fixed holidays and paydays.</strong> Spending often clusters around paydays, which differ by country and employer.</li><li><strong>School terms, weather and sports events,</strong> where they matter for the business.</li></ul>
+<h2 id="compare-like-with-like">Compare like with like</h2>
+<div class="table"><table><thead><tr><th>Comparison</th><th>Good for</th><th>Watch out for</th></tr></thead><tbody><tr><td>Period over previous period</td><td>Fast changes</td><td>Seasonality dominates</td></tr><tr><td>Same period last year</td><td>Removing yearly season</td><td>Moving holidays, growth in between, different weekday mix</td></tr><tr><td>Same weekdays last year (364 days back)</td><td>Daily data with weekly cycles</td><td>Still misses moving holidays</td></tr><tr><td>Rolling 7 or 28 days</td><td>Smoothing weekly cycles</td><td>Lags behind turns</td></tr><tr><td>Against a forecast or target</td><td>Judging performance</td><td>The forecast's own assumptions</td></tr></tbody></table></div>
+<h2 id="percent-change-traps">Percent change traps</h2>
+<ul><li><strong>Base effects.</strong> A 50% rise after a terrible month may only be a return to normal. Show the level, not only the change.</li><li><strong>Small numbers.</strong> Going from 4 to 8 is +100% and probably means nothing. Show counts alongside percents.</li><li><strong>Asymmetry.</strong> Down 50% then up 50% does not get you back where you started (100 to 50 to 75).</li><li><strong>Averaging growth rates.</strong> For growth over several periods, use the compound rate, not the plain average of each period's rate.</li></ul>
+<h2 id="smooth-and-decompose">Smooth and decompose</h2>
+<p>Smoothing helps the eye but changes the picture:</p>
+<ul><li>A trailing average lags: a turn shows up later than it happened.</li><li>A centered average lines up with the data but cannot be computed for the latest points.</li><li>A window that matches the cycle (7 days for weekly) removes that cycle cleanly.</li></ul>
+<p>To split a series into trend, season and leftover, a seasonal decomposition is a good start:</p>
+<pre><code class="language-python">import pandas as pd
+from statsmodels.tsa.seasonal import STL
+
+daily = df.set_index(&quot;date&quot;)[&quot;orders&quot;].asfreq(&quot;D&quot;)
+missing_days = daily.isna().sum()
+daily = daily.interpolate(limit=2)
+
+result = STL(daily, period=7, robust=True).fit()
+parts = pd.DataFrame({
+    &quot;observed&quot;: daily,
+    &quot;trend&quot;: result.trend,
+    &quot;seasonal&quot;: result.seasonal,
+    &quot;remainder&quot;: result.resid,
+})
+print(f&quot;filled {missing_days} missing days before decomposition&quot;)</code></pre>
+<p><code>period=7</code> assumes a weekly cycle in daily data. For a yearly cycle in monthly data use 12. The decomposition cannot run with gaps, so if longer gaps remain after the short fill, find out why before going further. Report how many gaps were filled. Large values in the remainder are the days worth explaining.</p>
+<h2 id="is-the-change-bigger-than-normal-noise">Is the change bigger than normal noise?</h2>
+<ul><li>Look at how much the metric usually moves from period to period. A change inside the normal range is not news.</li><li>Plot several past years on the same axes to see whether this year's dip happened before.</li><li>After a spike, expect some fall back toward the usual level. That is not a decline.</li><li>If a formal check is needed, a simple control chart (mean and spread of a stable reference period) or a model with seasonal terms beats eyeballing.</li></ul>
+<h2 id="report-it">Report it</h2>
+<pre><code class="language-text">Metric:         &lt;name&gt;, &lt;grain&gt;, &lt;time zone&gt;
+Latest period:  complete? settled? &lt;yes/no, how handled&gt;
+Change:         &lt;level then&gt; to &lt;level now&gt;, &lt;absolute and percent&gt;
+Compared with:  &lt;which comparison and why&gt;
+Calendar notes: &lt;weekday mix, holidays, month length&gt;
+Within normal range? &lt;yes/no, against what&gt;
+Likely reading: real change | seasonal | calendar | data lag | too early to tell</code></pre>
+<p>If the user wants a forecast, say that is a separate job with its own checks on held-out periods, and do not extend a trend line and call it a forecast.</p>
+</article>
+<aside>
+<div class="box"><h2>Install this skill</h2><pre><code>npx skills add asimcreative/data-analysis-skills --skill trend-and-seasonality-check</code></pre><p>Or copy the <code>skills/trend-and-seasonality-check</code> folder into your agent's skills folder.</p></div>
+<div class="box"><h2>On this page</h2><ul><li><a href="#get-the-series-right-first">Get the series right first</a></li><li><a href="#calendar-effects-to-rule-out">Calendar effects to rule out</a></li><li><a href="#compare-like-with-like">Compare like with like</a></li><li><a href="#percent-change-traps">Percent change traps</a></li><li><a href="#smooth-and-decompose">Smooth and decompose</a></li><li><a href="#is-the-change-bigger-than-normal-noise">Is the change bigger than normal noise?</a></li><li><a href="#report-it">Report it</a></li></ul></div>
+<div class="box"><h2>More Data Analysis Skills</h2><ul><li><a href="../ab-test-readout/">Read Out an A/B Test Result</a></li><li><a href="../analysis-question-framing/">Frame an Analysis Question</a></li><li><a href="../causal-claim-check/">Check a Cause-and-Effect Claim</a></li><li><a href="../dataset-provenance-check/">Check Where a Dataset Came From</a></li><li><a href="../exploratory-analysis-plan/">Explore a Dataset With a Plan</a></li><li><a href="../findings-report-writing/">Write Up Findings Honestly</a></li><li><a href="../honest-chart-design/">Make Charts That Tell the Truth</a></li><li><a href="../hypothesis-test-chooser/">Choose and Run a Statistical Test</a></li><li><a href="../messy-data-cleaning/">Clean a Messy Table Without Losing the Truth</a></li><li><a href="../metric-definition-spec/">Define a Metric Precisely</a></li><li><a href="../missing-data-handling/">Handle Missing Values</a></li><li><a href="../outlier-investigation/">Investigate Outliers Before Removing Them</a></li><li><a href="../personal-data-safe-analysis/">Analyze Data That Contains Personal Information</a></li><li><a href="../sample-size-planner/">Plan the Sample Size Before a Test</a></li><li><a href="../spreadsheet-error-audit/">Audit a Spreadsheet for Errors</a></li><li><a href="../sql-query-sanity-check/">Sanity-Check an Analysis SQL Query</a></li><li><a href="../survey-results-analysis/">Analyze Survey Results Fairly</a></li></ul></div>
+</aside>
+</div>
+</main>
+<footer class="wrap">MIT license. Made by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. More: <a href="https://github.com/asimcreative/web-dev-skills">web-dev-skills</a>, <a href="https://asimcreative.github.io/">all projects</a>.</footer>
+</body>
+</html>
