@@ -1,0 +1,27 @@
+{
+  "name": "data-analysis-skills",
+  "title": "Data Analysis Skills",
+  "headline": "analysts who want a clear question, clean data, fair tests and honest reports",
+  "description": "Agent skills for data analysis: frame, clean, explore, test and report",
+  "intro": "Data Analysis Skills is a free, open-source collection of 18 agent skills for framing a question, cleaning data, exploring it, testing ideas and reporting findings honestly. Each skill is a SKILL.md file that tells an AI agent the order of work, the traps that quietly change results, and how to check the answer before anyone acts on it. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.",
+  "audience": "For analysts, students, researchers, founders and anyone who works with spreadsheets, SQL or Python and wants numbers they can defend. You get step-by-step methods for the whole job: turning a vague request into a question, checking where data came from, cleaning and handling gaps and outliers, defining metrics, choosing statistical tests, reading A/B tests, judging cause and effect, and writing up results with the limits in plain view. The skills explain the judgement calls, not just the code, so a beginner can follow them and an expert can hold the work to a high bar.",
+  "accent": "#1f3a5f",
+  "category": "productivity",
+  "topics": ["agent-skills", "ai-agents", "claude-code", "codex", "skills", "data-analysis", "data-science", "statistics", "data-cleaning", "exploratory-data-analysis", "ab-testing", "hypothesis-testing", "sql", "pandas", "data-visualization", "analytics", "survey-analysis", "excel"],
+  "tryFirst": [
+    { "problem": "My manager asked me to look into why sales are down, and I do not know where to start", "skill": "analysis-question-framing" },
+    { "problem": "I have a messy CSV export with mixed dates, duplicates and typos in city names", "skill": "messy-data-cleaning" },
+    { "problem": "Our A/B test shows a 6% lift. Can we ship it?", "skill": "ab-test-readout" },
+    { "problem": "Is the difference between these two groups significant, and which test should I use?", "skill": "hypothesis-test-chooser" },
+    { "problem": "My SQL total does not match the finance report", "skill": "sql-query-sanity-check" },
+    { "problem": "I need to write up my findings for the leadership team", "skill": "findings-report-writing" }
+  ],
+  "faq": [
+    { "q": "What are the main steps of a data analysis?", "a": "Frame a question tied to a decision, check where the data came from, clean it with a logged script, explore it, test the ideas that matter, and report the answer with its limits. These skills cover each step, starting with analysis-question-framing." },
+    { "q": "Should I remove outliers from my data?", "a": "Not by default. First find out whether each one is an entry error, a unit mix-up, a test record or a real extreme, then fix, exclude by a written rule, or keep it, and report the result with and without. The outlier-investigation skill walks through this." },
+    { "q": "Does correlation mean causation?", "a": "No. A correlation can come from a confounder, reverse causation, selection or chance. A randomized experiment is the strongest way to show cause; the causal-claim-check skill lists the checks and the wording that fits each level of evidence." },
+    { "q": "What does a p-value actually tell me?", "a": "It says how surprising data like yours would be if there were no real difference. It is not the chance that the result is true, and it says nothing about how large or important the effect is, so always report the effect size and a confidence interval with it." },
+    { "q": "How long should I run an A/B test?", "a": "Long enough to reach the sample size computed in advance from your baseline, the smallest effect worth detecting, the significance level and the power, rounded up to whole weeks. Stopping early when results look good raises false positives; the sample-size-planner skill shows the calculation." },
+    { "q": "How do I clean data without changing the result by accident?", "a": "Keep the raw file untouched, do every step in a script, count rows at each step, and get approval before dropping or merging anything. The messy-data-cleaning skill gives the order of work and a cleaning log template." }
+  ]
+}

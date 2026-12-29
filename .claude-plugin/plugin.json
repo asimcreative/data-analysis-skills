@@ -1,0 +1,22 @@
+{
+  "name": "data-analysis-skills",
+  "version": "1.0.0",
+  "description": "Analysts who want a clear question, clean data, fair tests and honest reports. 18 skills.",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "homepage": "https://asimcreative.github.io/data-analysis-skills/",
+  "repository": "https://github.com/asimcreative/data-analysis-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "skills",
+    "data-analysis",
+    "data-science",
+    "statistics"
+  ]
+}
