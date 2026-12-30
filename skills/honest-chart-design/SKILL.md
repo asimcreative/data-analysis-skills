@@ -1,10 +1,10 @@
 ---
 name: honest-chart-design
-description: Picks the chart that fits the comparison being made and builds it so it cannot mislead, with sensible axes, honest time windows, visible uncertainty and sample sizes, direct labels, colour that works for colour-blind readers and a title that states the finding. Use when someone asks which chart to use, wants to visualize results, makes a dashboard chart, or asks whether a chart is misleading.
+description: "Picks the chart type that fits the comparison (line, bar, histogram, scatter, slope chart, small multiples) and builds it so it cannot mislead: bars from zero, no dual axes, honest time windows, visible uncertainty and sample sizes, direct labels, colour-blind safe colour and a title that states the finding. Use when someone asks \"which chart should I use\", how to visualize data or results, builds a dashboard or presentation chart, or asks whether a graph is misleading."
 license: MIT
 ---
 
-# Make Charts That Tell the Truth
+# Choose the Right Chart and Avoid Misleading Graphs
 
 A chart is an argument made with shapes. Readers trust it faster than a table and check it less. That is why a truncated axis, a cherry-picked date range or a 3D pie can mislead without a single wrong number. This skill picks the chart from the comparison the reader needs, then removes the ways it could deceive.
 

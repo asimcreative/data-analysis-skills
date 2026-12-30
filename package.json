@@ -2,7 +2,7 @@
   "name": "data-analysis-skills",
   "version": "1.0.0",
   "private": true,
-  "description": "Agent skills for data analysis: frame, clean, explore, test and report",
+  "description": "Data analysis agent skills: data cleaning, EDA, stats tests, A/B tests",
   "type": "module",
   "license": "MIT",
   "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",

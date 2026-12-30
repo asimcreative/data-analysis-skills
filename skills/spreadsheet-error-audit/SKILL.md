@@ -1,10 +1,10 @@
 ---
 name: spreadsheet-error-audit
-description: Audits a spreadsheet or Excel model for the errors that quietly break totals, such as hardcoded numbers inside formulas, ranges that miss new rows, inconsistent formulas down a column, approximate lookups, numbers stored as text, hidden rows and sheets, filters and broken links, and records each finding with its cell and impact. Use when someone shares a spreadsheet to check, asks why a total is wrong, wants a budget or financial model reviewed, or before a workbook is used for a decision.
+description: "Audits an Excel or Google Sheets workbook or financial model for errors that quietly break totals: hardcoded numbers in formulas, typed-over formulas, SUM ranges that miss new rows, inconsistent formulas, approximate VLOOKUP matches, numbers stored as text, hidden rows and sheets, IFERROR masking and broken links, with a findings log by cell and impact. Use when someone shares a spreadsheet to check, asks \"why is my Excel total wrong\", wants a budget or financial model reviewed, or before a workbook is used for a decision."
 license: MIT
 ---
 
-# Audit a Spreadsheet for Errors
+# Audit an Excel Spreadsheet or Financial Model for Errors
 
 Spreadsheets fail silently. A total that skips the last ten rows, a price typed over a formula, or a lookup that matches the wrong row gives a plausible number that nobody questions. This skill audits a workbook in a set order and writes every finding with its cell reference and how much it moves the result.
 
@@ -34,7 +34,7 @@ Before checking cells, sketch how the file works:
 4. **Ranges that miss data.** `=SUM(B2:B99)` when data now runs to row 140. Check every total's range against where the data actually ends.
 5. **Lookups.** In the classic VLOOKUP, leaving out the last argument means approximate match, which returns a nearby row on unsorted data instead of an error. Check that exact match is set where intended, and that lookup keys have no stray spaces or mismatched types.
 6. **Numbers stored as text.** They look like numbers but are skipped by SUM or sorted wrongly. Watch for left-aligned numbers and imported data.
-7. **Filters and hidden rows.** SUM counts hidden rows; SUBTOTAL and AGGREGATE can skip them. Check which behaviour the total needs, and whether a filter is active right now.
+7. **Filters and hidden rows.** SUM counts hidden and filtered-out rows. SUBTOTAL always skips rows hidden by a filter, but skips rows hidden by hand only with the 101 to 111 function codes (`SUBTOTAL(109, ...)` rather than `SUBTOTAL(9, ...)`); AGGREGATE has its own options. Check which behaviour the total needs, and whether a filter is active right now.
 8. **Errors masked.** `IFERROR(..., 0)` can turn a real problem into a zero. Find where it is used and test what it hides.
 9. **Circular references.** Intended ones need iteration settings and a note; unintended ones need fixing.
 10. **Units and signs.** Thousands versus units, percent stored as 5 versus 0.05, costs as positive in one sheet and negative in another.

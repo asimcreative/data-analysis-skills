@@ -1,10 +1,10 @@
 ---
 name: sql-query-sanity-check
-description: Reviews an analysis SQL query for the mistakes that give wrong numbers without any error, such as join fan-out, LEFT JOIN turned into INNER JOIN by a WHERE filter, NULL traps with NOT IN and COUNT, date boundary errors, time zones, integer division and DISTINCT used as a patch. Use when someone writes or shares a SQL query for a report, when a query result looks too high or too low, or before a number from SQL goes into a decision.
+description: "Reviews an analysis SQL query for mistakes that give wrong numbers without any error: join fan-out and duplicate rows, a LEFT JOIN turned into an INNER JOIN by a WHERE filter, NULL traps with NOT IN and COUNT, BETWEEN and date boundary errors, time zones, integer division and DISTINCT used as a patch, then proves the number against a trusted figure. Use when someone shares a SQL query for a report, says \"my SQL total does not match\", \"my join returns duplicate rows\", a result looks too high or too low, or before a SQL number goes into a decision."
 license: MIT
 ---
 
-# Sanity-Check an Analysis SQL Query
+# Check a SQL Query for Wrong Results (Joins, NULLs, Dates)
 
 The worst SQL bugs do not raise errors. The query runs, returns a tidy number, and the number is wrong. This skill reads a query the way a careful reviewer does, step by step, checking the grain at each stage and testing the result against something known.
 
@@ -67,7 +67,7 @@ GROUP BY c.customer_id;
 
 - `WHERE x = NULL` is never true. Use `IS NULL`.
 - `NOT IN (subquery)` returns no rows at all if the subquery returns any NULL. Use `NOT EXISTS` instead.
-- `COUNT(column)` skips NULLs; `COUNT(*)` counts rows. Be sure which you mean.
+- `COUNT(column)` skips NULLs; `COUNT(*)` counts rows. Be sure which you mean. After a LEFT JOIN, `COUNT(*)` gives 1 for a customer with no orders, because the unmatched row still exists; count a column from the right-hand table, such as `COUNT(o.order_id)`, to get 0.
 - `AVG`, `SUM`, `MIN` and `MAX` ignore NULLs. An average over a column with many NULLs is an average over fewer rows.
 - `col <> 'x'` excludes rows where `col` is NULL. Add `OR col IS NULL` if those rows should stay.
 - Concatenating with NULL often gives NULL, depending on the database.

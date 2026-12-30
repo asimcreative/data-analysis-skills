@@ -1,10 +1,10 @@
 ---
 name: missing-data-handling
-description: Diagnoses why values are missing and picks a handling method that fits the reason, from leaving gaps and reporting them to complete-case analysis, missing flags, simple fills and multiple imputation, with a sensitivity check. Use when a dataset has blanks, NaN or null values, when someone asks whether to drop rows or fill in missing data, or when results might be biased by gaps.
+description: "Diagnoses why values are missing (MCAR, MAR, MNAR in plain words) and picks a method that fits the reason: report the gaps, complete-case analysis, missing flags, simple fills or multiple imputation, with a sensitivity check and the silent ways tools drop blanks. Use when a dataset has blanks, NaN or null values, when someone asks \"should I drop rows with missing values or fill them\", how to impute missing data in pandas, or when results might be biased by gaps."
 license: MIT
 ---
 
-# Handle Missing Values
+# How to Handle Missing Data (Drop, Fill or Impute)
 
 A blank cell is information. Why it is blank decides what you may do with it. Filling every gap with the average is quick, but it can shrink spread, hide a real pattern, and make a result look more certain than it is. This skill finds the reason for the gaps first and then chooses a method.
 
@@ -35,11 +35,11 @@ print(by_month)
 
 ## Name the reason
 
-Ask the data owner, and look at the pattern. In plain terms there are three broad cases:
+Ask the data owner, and look at the pattern. In plain terms there are three broad cases. The data alone cannot prove which one you are in; the pattern and the data owner's knowledge make one more or less likely.
 
-- **Missing by chance.** A random glitch, unrelated to anything that matters. Rare in practice. Dropping these rows costs precision but not fairness.
-- **Missing for a reason you can see.** Older customers skip the income question more often, and you have age. You can adjust for it using the columns you have.
-- **Missing for a reason tied to the value itself.** People with very high or very low income skip the income question. No method fully fixes this from the data alone. Say so in the report.
+- **Missing by chance** (statisticians call it missing completely at random, MCAR). A random glitch, unrelated to anything that matters. Rare in practice. Dropping these rows costs precision but does not bias the result.
+- **Missing for a reason you can see** (missing at random, MAR, a confusing name). Older customers skip the income question more often, and you have age. You can adjust for it using the columns you have.
+- **Missing for a reason tied to the value itself** (missing not at random, MNAR). People with very high or very low income skip the income question. No method fully fixes this from the data alone. Say so in the report, and show how the result changes under a few plausible assumptions about the missing values.
 
 Also separate these, which are not really "missing":
 

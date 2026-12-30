@@ -1,10 +1,10 @@
 ---
 name: sample-size-planner
-description: Works out how many people, orders or observations a test or study needs before it starts, from the baseline rate or spread, the smallest effect worth detecting, the significance level and the power, and turns that into a run time from real traffic. Use when someone asks how big a sample they need, how long to run an A/B test, what minimum detectable effect is, whether their survey or test is big enough, or what statistical power means.
+description: "Works out the sample size a test or study needs before it starts, from the baseline rate or standard deviation, the minimum detectable effect, the significance level and the power, then turns it into a run time from real traffic, with Python formulas for proportions, means and survey margins of error. Use when someone asks \"how big a sample do I need\", \"how long should I run my A/B test\", what minimum detectable effect or statistical power means, or whether their survey or test is big enough."
 license: MIT
 ---
 
-# Plan the Sample Size Before a Test
+# Sample Size Calculator for A/B Tests and Surveys
 
 A test that is too small cannot tell a real effect from noise, and its "no difference" result is worthless. A test that is far too large wastes time and traffic. The size depends on four inputs that the user must choose, not on a rule of thumb. This skill gathers those inputs, computes the size, converts it to calendar time, and explains the trade-offs.
 
@@ -43,7 +43,7 @@ print(n_per_group_proportions(0.03, 0.033))  # baseline 3%, detect a 10% relativ
 print(n_per_group_means(sd=20, diff=5))
 ```
 
-With these hypothetical inputs, the first line gives about 53,200 visitors per group and the second about 250 per group. Rerun with the user's own numbers.
+With these hypothetical inputs, the first line gives 53,211 visitors per group (about 106,400 in total) to detect a move from 3.0% to 3.3%, and the second 252 per group to detect a 5-unit difference when the standard deviation is 20. Rerun with the user's own numbers.
 
 ## How the inputs pull on the size
 
@@ -64,7 +64,7 @@ Do not plan to stop early when results look good. If early stopping is needed, c
 
 ## Surveys and estimates
 
-When the goal is to estimate one proportion rather than compare two, the question becomes how precise the estimate must be. For a simple random sample, the size for a margin of error `m` at 95% is about `1.96^2 * p * (1 - p) / m^2`. Using `p = 0.5` gives the most cautious size. For small populations a finite-population correction lowers it. Remember that the response rate determines how many people you must invite, and that bias from who answers is not fixed by a larger sample.
+When the goal is to estimate one proportion rather than compare two, the question becomes how precise the estimate must be. For a simple random sample, the size for a margin of error `m` at 95% is about `1.96^2 * p * (1 - p) / m^2`. Using `p = 0.5` gives the most cautious size: for a margin of plus or minus 5 points that is `1.96^2 * 0.25 / 0.05^2`, about 385 completed responses, and for 3 points about 1,068. For small populations a finite-population correction lowers it. Remember that the response rate determines how many people you must invite, and that bias from who answers is not fixed by a larger sample.
 
 ## Traps
 

@@ -1,10 +1,10 @@
 ---
 name: analysis-question-framing
-description: Turns a vague data request into a clear, answerable analysis question tied to a real decision, with the metric, population, time window and the result that would change the plan written down before any data is pulled. Use when someone asks why sales dropped, wants to look into the numbers, asks for insights from a dataset, or starts an analysis without a clear question.
+description: "Turns a vague data request into a clear, answerable analysis question tied to a real decision, with the metric, population, time window, kind of question (descriptive, diagnostic, predictive or causal) and the result that would change the plan written down in a one-page brief before any data is pulled. Use when someone says \"look into why sales dropped\", \"find insights in this data\", \"where do I start with this analysis\", gets a vague request from a manager, or starts an analysis without a clear question."
 license: MIT
 ---
 
-# Frame an Analysis Question
+# How to Frame a Data Analysis Question
 
 Most wasted analysis starts with a fuzzy question. "Look into churn" can mean ten different studies, and the person asking usually has one decision in mind that they have not said out loud. This skill turns the request into a short written brief that the user agrees to before any data work starts.
 

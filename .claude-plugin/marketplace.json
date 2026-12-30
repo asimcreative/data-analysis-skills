@@ -1,6 +1,6 @@
 {
   "name": "data-analysis-skills",
-  "description": "Analysts who want a clear question, clean data, fair tests and honest reports. 18 skills.",
+  "description": "Data analysis: clean messy data, explore it (EDA), pick the right statistical test, read A/B tests and write honest reports. 18 skills.",
   "owner": {
     "name": "Muhammad Asim Saleem",
     "url": "https://www.asimsaleem.dev"
@@ -9,7 +9,7 @@
     {
       "name": "data-analysis-skills",
       "source": "./",
-      "description": "Analysts who want a clear question, clean data, fair tests and honest reports. 18 skills.",
+      "description": "Data analysis: clean messy data, explore it (EDA), pick the right statistical test, read A/B tests and write honest reports. 18 skills.",
       "category": "productivity"
     }
   ]
