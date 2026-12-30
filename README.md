@@ -1,6 +1,6 @@
-# Data Analysis Skills: 18 agent skills for analysts who want a clear question, clean data, fair tests and honest reports
+# Data Analysis Skills: 18 agent skills for data analysis: clean messy data, explore it (EDA), pick the right statistical test, read A/B tests and write honest reports
 
-**Data Analysis Skills is a free, open-source collection of 18 agent skills for framing a question, cleaning data, exploring it, testing ideas and reporting findings honestly. Each skill is a SKILL.md file that tells an AI agent the order of work, the traps that quietly change results, and how to check the answer before anyone acts on it. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.**
+**Data Analysis Skills is a free, open-source collection of 18 agent skills for data analysis: cleaning messy CSV and Excel data, exploratory data analysis (EDA), choosing a statistical test, reading A/B test results, checking SQL queries and spreadsheets, and writing up findings honestly. Each skill is a SKILL.md file that tells an AI agent the order of work, the traps that quietly change results, and how to check the answer before anyone acts on it. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor and other agents.**
 
 [![CI](https://github.com/asimcreative/data-analysis-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/data-analysis-skills/actions/workflows/ci.yml) [![Skills: 18](https://img.shields.io/badge/skills-18-0c6b4e.svg)](#all-18-skills) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -33,35 +33,35 @@ To install by hand, copy a folder from `skills/` into your agent's skills folder
 
 | Skill | What it does |
 | --- | --- |
-| [ab-test-readout](skills/ab-test-readout/SKILL.md) | Reads out an A/B test or online experiment honestly, starting with health checks such as sample ratio mismatch, exposure logging and analysis unit, then the primary metric with a confidence interval, guardrails, and a clear ship, do not ship or keep testing recommendation without peeking or cherry-picked segments. |
-| [analysis-question-framing](skills/analysis-question-framing/SKILL.md) | Turns a vague data request into a clear, answerable analysis question tied to a real decision, with the metric, population, time window and the result that would change the plan written down before any data is pulled. |
-| [causal-claim-check](skills/causal-claim-check/SKILL.md) | Tests whether a cause-and-effect claim from data holds up, checking confounding, reverse causation, selection, regression to the mean, things that changed at the same time and Simpson's paradox, then suggests a design that gets closer to the cause and wording that matches the evidence. |
-| [dataset-provenance-check](skills/dataset-provenance-check/SKILL.md) | Checks where a dataset came from before anyone trusts it, covering who collected it and how, what one row means, which records are missing by design, changes in definitions over time, units, time zones and whether the totals match a trusted source. |
-| [exploratory-analysis-plan](skills/exploratory-analysis-plan/SKILL.md) | Runs exploratory data analysis with a plan, moving from the shape of the data to single columns, pairs, segments and time, while keeping a log that separates what was seen from what is only suspected, so patterns found by browsing are not reported as proven. |
-| [findings-report-writing](skills/findings-report-writing/SKILL.md) | Writes up analysis findings honestly for a decision maker, with the answer first, key numbers with their bases, how confident we are and why, what the result means for the decision, limits, and null or awkward results kept in. |
-| [honest-chart-design](skills/honest-chart-design/SKILL.md) | Picks the chart that fits the comparison being made and builds it so it cannot mislead, with sensible axes, honest time windows, visible uncertainty and sample sizes, direct labels, colour that works for colour-blind readers and a title that states the finding. |
-| [hypothesis-test-chooser](skills/hypothesis-test-chooser/SKILL.md) | Picks a statistical test that matches the data and design, checks its assumptions, runs it, and reports the effect size and confidence interval in plain words, not only a p-value, with corrections when many comparisons are made. |
-| [messy-data-cleaning](skills/messy-data-cleaning/SKILL.md) | Cleans a messy table step by step with a script and a cleaning log, so every change can be traced, rerun and undone. |
-| [metric-definition-spec](skills/metric-definition-spec/SKILL.md) | Writes an exact definition for a business or research metric, with numerator, denominator, unit of analysis, filters, time window, time zone, source tables and known caveats, and catches traps like average of ratios versus ratio of totals. |
-| [missing-data-handling](skills/missing-data-handling/SKILL.md) | Diagnoses why values are missing and picks a handling method that fits the reason, from leaving gaps and reporting them to complete-case analysis, missing flags, simple fills and multiple imputation, with a sensitivity check. |
-| [outlier-investigation](skills/outlier-investigation/SKILL.md) | Finds unusual values with plots, the interquartile range rule and median-based scores, sorts each one into data error, unit mix-up, test record, process change or real extreme, and decides with the user whether to fix, exclude, cap or keep it. |
-| [personal-data-safe-analysis](skills/personal-data-safe-analysis/SKILL.md) | Analyzes data that contains personal information while keeping people safe, by confirming permission and purpose, dropping fields the question does not need, pseudonymizing identifiers with a keyed hash, watching for combinations that re-identify people, suppressing small groups and checking outputs before sharing. |
-| [sample-size-planner](skills/sample-size-planner/SKILL.md) | Works out how many people, orders or observations a test or study needs before it starts, from the baseline rate or spread, the smallest effect worth detecting, the significance level and the power, and turns that into a run time from real traffic. |
-| [spreadsheet-error-audit](skills/spreadsheet-error-audit/SKILL.md) | Audits a spreadsheet or Excel model for the errors that quietly break totals, such as hardcoded numbers inside formulas, ranges that miss new rows, inconsistent formulas down a column, approximate lookups, numbers stored as text, hidden rows and sheets, filters and broken links, and records each finding with its cell and impact. |
-| [sql-query-sanity-check](skills/sql-query-sanity-check/SKILL.md) | Reviews an analysis SQL query for the mistakes that give wrong numbers without any error, such as join fan-out, LEFT JOIN turned into INNER JOIN by a WHERE filter, NULL traps with NOT IN and COUNT, date boundary errors, time zones, integer division and DISTINCT used as a patch. |
-| [survey-results-analysis](skills/survey-results-analysis/SKILL.md) | Analyzes survey responses fairly by checking the question wording, who was invited and who answered, handling rating scales, multi-select questions and open-ended comments, applying weights only with known population totals, giving honest margins of error and protecting small groups. |
-| [trend-and-seasonality-check](skills/trend-and-seasonality-check/SKILL.md) | Tells a real trend apart from seasonality, calendar effects, incomplete periods, late-arriving data, base effects and noise in time series such as daily sales, weekly sign-ups or monthly traffic, using like-for-like comparisons, smoothing and decomposition. |
+| [ab-test-readout](skills/ab-test-readout/SKILL.md) | Analyzes an A/B test or online experiment and writes the readout: sample ratio mismatch and exposure checks first, then the primary metric with the difference, relative lift and confidence interval, guardrail metrics, and a clear ship, do not ship or inconclusive call without peeking or cherry-picked segments. |
+| [analysis-question-framing](skills/analysis-question-framing/SKILL.md) | Turns a vague data request into a clear, answerable analysis question tied to a real decision, with the metric, population, time window, kind of question (descriptive, diagnostic, predictive or causal) and the result that would change the plan written down in a one-page brief before any data is pulled. |
+| [causal-claim-check](skills/causal-claim-check/SKILL.md) | Tests whether a cause-and-effect claim from data holds up, checking confounding, reverse causation, selection bias, regression to the mean, coincident changes and Simpson's paradox, then names a stronger design (experiment, difference in differences, regression discontinuity) and wording that matches the evidence. |
+| [dataset-provenance-check](skills/dataset-provenance-check/SKILL.md) | Checks a dataset before anyone trusts it: who collected it and how, what one row means (the grain), duplicate keys, coverage gaps, records missing by design, definition changes over time, units, time zones, selection effects and whether totals reconcile to a trusted figure, ending in a provenance card. |
+| [exploratory-analysis-plan](skills/exploratory-analysis-plan/SKILL.md) | Runs exploratory data analysis (EDA) with a plan: shape of the data, single columns and distributions, pairs and segments, then time, with an observation log that separates what was seen from what is only suspected, so patterns found by browsing are not reported as proven. |
+| [findings-report-writing](skills/findings-report-writing/SKILL.md) | Writes up data analysis findings for a decision maker: the answer first, key numbers with their bases, how confident we are and why, what it means for the decision, limits, and null or awkward results kept in, with a reusable report template. |
+| [honest-chart-design](skills/honest-chart-design/SKILL.md) | Picks the chart type that fits the comparison (line, bar, histogram, scatter, slope chart, small multiples) and builds it so it cannot mislead: bars from zero, no dual axes, honest time windows, visible uncertainty and sample sizes, direct labels, colour-blind safe colour and a title that states the finding. |
+| [hypothesis-test-chooser](skills/hypothesis-test-chooser/SKILL.md) | Picks the statistical test that matches the data and design (t-test, Welch, Mann-Whitney, paired, ANOVA, chi-square, Fisher's exact, McNemar, correlation, regression), checks its assumptions, runs it in Python and reports the effect size and confidence interval in plain words, not only a p-value, with corrections for multiple comparisons. |
+| [messy-data-cleaning](skills/messy-data-cleaning/SKILL.md) | Cleans a messy table with a script and a cleaning log so every change can be traced, rerun and undone: loading safely as text, headers, whitespace, missing value codes, types, date formats, decimal commas, inconsistent categories, duplicates and range checks, with a pandas starter script. |
+| [metric-definition-spec](skills/metric-definition-spec/SKILL.md) | Writes an exact definition for a business or research metric or KPI, with numerator, denominator, unit of analysis, filters, time window, time zone, source tables and caveats, and catches traps like average of ratios versus ratio of totals and denominator drift. |
+| [missing-data-handling](skills/missing-data-handling/SKILL.md) | Diagnoses why values are missing (MCAR, MAR, MNAR in plain words) and picks a method that fits the reason: report the gaps, complete-case analysis, missing flags, simple fills or multiple imputation, with a sensitivity check and the silent ways tools drop blanks. |
+| [outlier-investigation](skills/outlier-investigation/SKILL.md) | Finds outliers with plots, the IQR rule and robust median-based (MAD) scores, sorts each one into entry error, unit mix-up, test record, process change or real extreme, and decides with the user whether to fix, exclude, cap (winsorize) or keep it, reporting results with and without. |
+| [personal-data-safe-analysis](skills/personal-data-safe-analysis/SKILL.md) | Analyzes data that contains personal information while keeping people safe: confirming permission and purpose, data minimization, pseudonymizing identifiers with a keyed hash (HMAC), checking quasi-identifiers that re-identify people, suppressing small cells and checking outputs before sharing. |
+| [sample-size-planner](skills/sample-size-planner/SKILL.md) | Works out the sample size a test or study needs before it starts, from the baseline rate or standard deviation, the minimum detectable effect, the significance level and the power, then turns it into a run time from real traffic, with Python formulas for proportions, means and survey margins of error. |
+| [spreadsheet-error-audit](skills/spreadsheet-error-audit/SKILL.md) | Audits an Excel or Google Sheets workbook or financial model for errors that quietly break totals: hardcoded numbers in formulas, typed-over formulas, SUM ranges that miss new rows, inconsistent formulas, approximate VLOOKUP matches, numbers stored as text, hidden rows and sheets, IFERROR masking and broken links, with a findings log by cell and impact. |
+| [sql-query-sanity-check](skills/sql-query-sanity-check/SKILL.md) | Reviews an analysis SQL query for mistakes that give wrong numbers without any error: join fan-out and duplicate rows, a LEFT JOIN turned into an INNER JOIN by a WHERE filter, NULL traps with NOT IN and COUNT, BETWEEN and date boundary errors, time zones, integer division and DISTINCT used as a patch, then proves the number against a trusted figure. |
+| [survey-results-analysis](skills/survey-results-analysis/SKILL.md) | Analyzes survey responses fairly: checks question wording, who was invited and who answered, handles Likert rating scales, top-2-box, multi-select questions and open-ended comments with a codebook, applies weights only with known population totals, gives honest margins of error and protects small groups. |
+| [trend-and-seasonality-check](skills/trend-and-seasonality-check/SKILL.md) | Tells a real trend apart from seasonality, calendar effects, incomplete periods, late-arriving data, base effects and noise in time series such as daily sales, weekly sign-ups or monthly traffic, using year-over-year and like-for-like comparisons, rolling averages and STL seasonal decomposition. |
 
 ## Good skills to try first
 
 | Your problem | Skill |
 | --- | --- |
 | My manager asked me to look into why sales are down, and I do not know where to start | [analysis-question-framing](skills/analysis-question-framing/SKILL.md) |
-| I have a messy CSV export with mixed dates, duplicates and typos in city names | [messy-data-cleaning](skills/messy-data-cleaning/SKILL.md) |
-| Our A/B test shows a 6% lift. Can we ship it? | [ab-test-readout](skills/ab-test-readout/SKILL.md) |
-| Is the difference between these two groups significant, and which test should I use? | [hypothesis-test-chooser](skills/hypothesis-test-chooser/SKILL.md) |
+| I have a messy CSV export with mixed date formats, duplicates and typos in city names | [messy-data-cleaning](skills/messy-data-cleaning/SKILL.md) |
+| Our A/B test shows a 6% lift. Is it significant, and can we ship it? | [ab-test-readout](skills/ab-test-readout/SKILL.md) |
+| Which statistical test should I use to compare these two groups? | [hypothesis-test-chooser](skills/hypothesis-test-chooser/SKILL.md) |
 | My SQL total does not match the finance report | [sql-query-sanity-check](skills/sql-query-sanity-check/SKILL.md) |
-| I need to write up my findings for the leadership team | [findings-report-writing](skills/findings-report-writing/SKILL.md) |
+| Sales look down this month. Is that a real drop or just seasonality? | [trend-and-seasonality-check](skills/trend-and-seasonality-check/SKILL.md) |
 
 ## Who it is for
 
@@ -89,29 +89,29 @@ You can also name a skill yourself: "Use the analysis-question-framing skill."
 
 ## FAQ
 
-### What are the main steps of a data analysis?
+### What are the steps of data analysis?
 
 Frame a question tied to a decision, check where the data came from, clean it with a logged script, explore it, test the ideas that matter, and report the answer with its limits. These skills cover each step, starting with analysis-question-framing.
+
+### Which statistical test should I use to compare two groups?
+
+It depends on the outcome and the design: Welch's t-test for a numeric outcome in two independent groups, a paired t-test when the same units are measured twice, and a chi-square or Fisher's exact test for yes-or-no outcomes. Whatever the test, report the effect size and a confidence interval, not only the p-value; the hypothesis-test-chooser skill has the full table.
+
+### What does a p-value actually tell you?
+
+It says how surprising data like yours would be if there were no real difference. It is not the chance that the result is true, and it says nothing about how large or important the effect is, so report the effect size and a confidence interval with it.
+
+### How do you handle missing data in a dataset?
+
+First find out why values are missing, because that decides what is safe: dropping rows is fine only when gaps are random, while filling with the mean shrinks spread and can bias results. Check whether the answer changes between methods; the missing-data-handling skill walks through the options.
 
 ### Should I remove outliers from my data?
 
 Not by default. First find out whether each one is an entry error, a unit mix-up, a test record or a real extreme, then fix, exclude by a written rule, or keep it, and report the result with and without. The outlier-investigation skill walks through this.
 
-### Does correlation mean causation?
-
-No. A correlation can come from a confounder, reverse causation, selection or chance. A randomized experiment is the strongest way to show cause; the causal-claim-check skill lists the checks and the wording that fits each level of evidence.
-
-### What does a p-value actually tell me?
-
-It says how surprising data like yours would be if there were no real difference. It is not the chance that the result is true, and it says nothing about how large or important the effect is, so always report the effect size and a confidence interval with it.
-
 ### How long should I run an A/B test?
 
-Long enough to reach the sample size computed in advance from your baseline, the smallest effect worth detecting, the significance level and the power, rounded up to whole weeks. Stopping early when results look good raises false positives; the sample-size-planner skill shows the calculation.
-
-### How do I clean data without changing the result by accident?
-
-Keep the raw file untouched, do every step in a script, count rows at each step, and get approval before dropping or merging anything. The messy-data-cleaning skill gives the order of work and a cleaning log template.
+Until it reaches the sample size computed in advance from your baseline, the smallest effect worth detecting, the significance level and the power, rounded up to whole weeks. Stopping early when results look good raises false positives; the sample-size-planner skill shows the calculation.
 
 ### What are agent skills?
 

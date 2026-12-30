@@ -1,10 +1,10 @@
 ---
 name: causal-claim-check
-description: Tests whether a cause-and-effect claim from data holds up, checking confounding, reverse causation, selection, regression to the mean, things that changed at the same time and Simpson's paradox, then suggests a design that gets closer to the cause and wording that matches the evidence. Use when someone says X drives Y, X caused the increase, the campaign worked, or asks whether a correlation means causation, or before a report claims an impact.
+description: "Tests whether a cause-and-effect claim from data holds up, checking confounding, reverse causation, selection bias, regression to the mean, coincident changes and Simpson's paradox, then names a stronger design (experiment, difference in differences, regression discontinuity) and wording that matches the evidence. Use when someone asks \"does correlation mean causation\", says X drives Y, the campaign worked or the feature caused the increase, asks how to prove causation from observational data, or before a report claims an impact."
 license: MIT
 ---
 
-# Check a Cause-and-Effect Claim
+# Correlation vs Causation: Check a Cause-and-Effect Claim
 
 "Customers who use the app spend more, so the app makes people spend more." Maybe. Or big spenders are the ones who install the app. Most analyses that people act on contain a causal claim, often hidden in words like "driver" or "impact". This skill spots the claim, runs it past the usual alternative explanations, and picks wording that fits the evidence.
 
@@ -54,7 +54,7 @@ Then use it to decide what to adjust for:
 
 ## Designs that get closer to the cause
 
-From strongest to weakest, with the assumption each one rests on:
+Roughly from strongest to weakest, with the assumption each one rests on. The order is a guide, not a law: a well-checked quasi-experiment beats a broken randomized test.
 
 | Design | Idea | Key assumption to check |
 |---|---|---|

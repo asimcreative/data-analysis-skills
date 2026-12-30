@@ -1,10 +1,10 @@
 ---
 name: metric-definition-spec
-description: Writes an exact definition for a business or research metric, with numerator, denominator, unit of analysis, filters, time window, time zone, source tables and known caveats, and catches traps like average of ratios versus ratio of totals. Use when someone asks how to calculate conversion rate, churn, retention, active users or average order value, when two reports show different numbers for the same metric, or when setting up a KPI or dashboard.
+description: "Writes an exact definition for a business or research metric or KPI, with numerator, denominator, unit of analysis, filters, time window, time zone, source tables and caveats, and catches traps like average of ratios versus ratio of totals and denominator drift. Use when someone asks how to calculate conversion rate, churn rate, retention, active users (DAU, MAU) or average order value, when \"two reports show different numbers for the same metric\", or when setting up KPIs or a dashboard."
 license: MIT
 ---
 
-# Define a Metric Precisely
+# Define a KPI or Metric Precisely (Conversion, Churn, Retention)
 
 When two teams report different numbers for "conversion rate", both are usually computing correctly from different definitions. A metric is only as useful as its definition is exact. This skill writes that definition down so the number means the same thing every time, to everyone.
 

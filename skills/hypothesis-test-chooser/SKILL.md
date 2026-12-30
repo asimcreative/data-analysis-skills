@@ -1,10 +1,10 @@
 ---
 name: hypothesis-test-chooser
-description: Picks a statistical test that matches the data and design, checks its assumptions, runs it, and reports the effect size and confidence interval in plain words, not only a p-value, with corrections when many comparisons are made. Use when someone asks whether a difference is significant, which test to use, how to compare two groups or several groups, how to read a p-value, or whether a correlation is real.
+description: "Picks the statistical test that matches the data and design (t-test, Welch, Mann-Whitney, paired, ANOVA, chi-square, Fisher's exact, McNemar, correlation, regression), checks its assumptions, runs it in Python and reports the effect size and confidence interval in plain words, not only a p-value, with corrections for multiple comparisons. Use when someone asks \"which statistical test should I use\", \"is this difference significant\", how to compare two or more groups, how to interpret a p-value, or whether a correlation is real."
 license: MIT
 ---
 
-# Choose and Run a Statistical Test
+# Which Statistical Test Should I Use? Choose and Run It
 
 A significance test answers a narrow question: if there were really no difference, how surprising would data like this be? Picking the wrong test, ignoring how the data was collected, or reporting only the p-value are the usual ways this goes wrong. This skill matches the test to the design and reports what the result means in practice.
 
@@ -26,7 +26,7 @@ A significance test answers a narrow question: if there were really no differenc
 | Number | Same units, two times | Paired t-test | Wilcoxon signed-rank |
 | Number | Three or more groups | One-way ANOVA (Welch version if spreads differ) | Kruskal-Wallis |
 | Yes or no | Two groups | Two-proportion z-test or chi-square | Fisher's exact test (small counts) |
-| Category | Two category variables | Chi-square test of independence | Fisher's exact test |
+| Category | Two category variables | Chi-square test of independence | Fisher's exact test (2 by 2) or its extension for larger tables |
 | Yes or no | Same units, two times | McNemar's test | Exact McNemar |
 | Two numbers | Association | Pearson correlation | Spearman rank correlation |
 | Outcome with several factors | Any | Regression (linear, logistic, count models) | Robust or rank-based regression |
@@ -59,7 +59,7 @@ low, high = diff - t_crit * se, diff + t_crit * se
 print(f"difference in means: {diff:.2f} (95% CI {low:.2f} to {high:.2f}), p = {result.pvalue:.3f}")
 ```
 
-Always report the size of the difference and its interval. The interval shows both whether zero is plausible and how large the effect could be.
+The interval uses the same Welch degrees of freedom as the test, so the two agree: the interval excludes zero exactly when p is below 0.05. Recent SciPy versions can also return it with `result.confidence_interval()`; use that to cross-check. Always report the size of the difference and its interval. The interval shows both whether zero is plausible and how large the effect could be.
 
 ## What a p-value does not say
 

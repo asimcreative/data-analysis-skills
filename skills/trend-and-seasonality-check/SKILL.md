@@ -1,10 +1,10 @@
 ---
 name: trend-and-seasonality-check
-description: Tells a real trend apart from seasonality, calendar effects, incomplete periods, late-arriving data, base effects and noise in time series such as daily sales, weekly sign-ups or monthly traffic, using like-for-like comparisons, smoothing and decomposition. Use when someone asks whether a metric is really going up or down, why this month looks worse, how to compare periods, or how to remove seasonality from a chart.
+description: "Tells a real trend apart from seasonality, calendar effects, incomplete periods, late-arriving data, base effects and noise in time series such as daily sales, weekly sign-ups or monthly traffic, using year-over-year and like-for-like comparisons, rolling averages and STL seasonal decomposition. Use when someone asks \"is this metric really going down\", \"why does this month look worse\", how to compare month over month or year over year, or how to remove seasonality from data or a chart."
 license: MIT
 ---
 
-# Tell a Real Trend From Noise and Season
+# Is It a Real Trend? Check Seasonality in Time Series Data
 
 "Sales dropped 12% this month" is often not a drop at all. The month had fewer weekends, a holiday moved, the data for the last three days has not landed yet, or last month had a one-off spike. This skill checks the usual calendar and data effects before anyone reads a trend into a time series.
 
@@ -56,8 +56,11 @@ import pandas as pd
 from statsmodels.tsa.seasonal import STL
 
 daily = df.set_index("date")["orders"].asfreq("D")
-missing_days = daily.isna().sum()
-daily = daily.interpolate(limit=2)
+missing_days = int(daily.isna().sum())
+daily = daily.interpolate(limit=2, limit_area="inside")
+still_missing = int(daily.isna().sum())
+if still_missing:
+    raise ValueError(f"{still_missing} days still missing after filling short gaps; find out why first")
 
 result = STL(daily, period=7, robust=True).fit()
 parts = pd.DataFrame({
@@ -69,7 +72,7 @@ parts = pd.DataFrame({
 print(f"filled {missing_days} missing days before decomposition")
 ```
 
-`period=7` assumes a weekly cycle in daily data. For a yearly cycle in monthly data use 12. The decomposition cannot run with gaps, so if longer gaps remain after the short fill, find out why before going further. Report how many gaps were filled. Large values in the remainder are the days worth explaining.
+`period=7` assumes a weekly cycle in daily data. For a yearly cycle in monthly data use 12. Do not feed gaps to the decomposition: some versions do not raise an error and instead return trend and remainder columns full of missing values. `limit=2` fills at most two days in a row, so a longer gap is only partly filled; the check stops the script rather than decomposing a half-filled series. Find out why the longer gap exists before going further. Zero-order days are not gaps: if the source leaves out days with no orders, fill those with 0 (after the data owner confirms), not by interpolation. Report how many gaps were filled. Large values in the remainder are the days worth explaining.
 
 ## Is the change bigger than normal noise?
 

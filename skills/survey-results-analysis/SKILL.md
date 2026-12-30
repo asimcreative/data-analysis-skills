@@ -1,10 +1,10 @@
 ---
 name: survey-results-analysis
-description: Analyzes survey responses fairly by checking the question wording, who was invited and who answered, handling rating scales, multi-select questions and open-ended comments, applying weights only with known population totals, giving honest margins of error and protecting small groups. Use when someone shares survey results, customer feedback or a questionnaire export, asks what percent agree, how to analyze Likert scale data, or how to code open-ended answers.
+description: "Analyzes survey responses fairly: checks question wording, who was invited and who answered, handles Likert rating scales, top-2-box, multi-select questions and open-ended comments with a codebook, applies weights only with known population totals, gives honest margins of error and protects small groups. Use when someone shares survey results, customer feedback or a questionnaire export, asks what percent agree, how to analyze Likert scale data, how to calculate a survey margin of error, or how to code open-ended answers."
 license: MIT
 ---
 
-# Analyze Survey Results Fairly
+# Analyze Survey Results and Likert Scale Data
 
 A survey tells you what the people who answered said, to the questions as they were worded. Every step from there to "our customers think" needs care. This skill reads the instrument first, checks who is speaking, then summarizes answers in ways that do not overstate them.
 
@@ -63,10 +63,12 @@ def margin_of_error(p, n, z=1.96):
 print(f"+/- {margin_of_error(0.62, 400):.1%}")
 ```
 
+This prints about +/- 4.8%, which means roughly 57% to 67% agree, in percentage points. The margin is widest when p is near 50% and narrows toward the ends, and this simple formula is poor when p is close to 0% or 100% or n is small: use a Wilson interval there.
+
 - It covers random sampling error only. It says nothing about bias from who answered or how questions were worded.
 - With weights, use the effective sample size instead of the raw count.
 - For opt-in samples that were not randomly drawn, a margin of error in the usual sense does not apply. Say so rather than printing one.
-- Subgroup margins are wider. A 5-point gap between two small subgroups is often within noise.
+- Subgroup margins are wider. A 5-point gap between two small subgroups is often within noise. The margin on a difference between two independent groups is larger than either group's own margin (about 1.4 times when the groups are the same size), so do not call a gap real just because it is bigger than one group's margin.
 
 ## Protect respondents
 

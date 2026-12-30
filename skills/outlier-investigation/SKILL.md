@@ -1,10 +1,10 @@
 ---
 name: outlier-investigation
-description: Finds unusual values with plots, the interquartile range rule and median-based scores, sorts each one into data error, unit mix-up, test record, process change or real extreme, and decides with the user whether to fix, exclude, cap or keep it. Use when a dataset has extreme values, spikes or strange records, when someone asks to remove outliers, or when one value seems to drive the whole result.
+description: "Finds outliers with plots, the IQR rule and robust median-based (MAD) scores, sorts each one into entry error, unit mix-up, test record, process change or real extreme, and decides with the user whether to fix, exclude, cap (winsorize) or keep it, reporting results with and without. Use when a dataset has extreme values, spikes or strange records, when someone asks \"should I remove outliers\", how to detect outliers in Python, or when one value seems to drive the whole result."
 license: MIT
 ---
 
-# Investigate Outliers Before Removing Them
+# Detect and Handle Outliers Before Removing Them
 
 An outlier is a question, not a verdict. The strange value might be a typing error, a price entered in cents, a test account, or your best customer. Deleting it because it looks odd can remove the most important fact in the dataset. This skill finds unusual values, explains them, and only then decides what to do.
 
@@ -31,16 +31,21 @@ def flag_outliers(s, threshold=3.5):
     s = pd.to_numeric(s, errors="coerce")
     median = s.median()
     mad = (s - median).abs().median()
-    if mad == 0:
-        return s != median
-    score = 0.6745 * (s - median) / mad
+    if mad > 0:
+        score = 0.6745 * (s - median) / mad
+    else:
+        # Over half the values equal the median (many zeros, say): fall back to the mean absolute deviation.
+        mean_ad = (s - median).abs().mean()
+        if mean_ad == 0:
+            return pd.Series(False, index=s.index)
+        score = (s - median) / (1.253314 * mean_ad)
     return score.abs() > threshold
 
 df["amount_flag"] = df.groupby("customer_type")["amount"].transform(flag_outliers)
 review = df[df["amount_flag"]].sort_values("amount", ascending=False)
 ```
 
-The 0.6745 factor makes the score comparable to a standard score for normal data, and 3.5 is a widely used review cut-off. Treat both as starting points, not laws.
+The 0.6745 factor makes the score comparable to a standard score for normal data, and 3.5 is a widely used review cut-off. Treat both as starting points, not laws. When more than half the values are identical, the median absolute deviation is zero and the usual score divides by zero; the fallback uses the mean absolute deviation (scaled by 1.253314 for the same reason) instead of flagging every value that differs from the median. Run it within groups, as above, only when each group has enough rows (a few dozen at least) for a median to mean something.
 
 ## Explain each one
 

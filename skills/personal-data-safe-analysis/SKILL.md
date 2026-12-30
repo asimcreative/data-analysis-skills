@@ -1,10 +1,10 @@
 ---
 name: personal-data-safe-analysis
-description: Analyzes data that contains personal information while keeping people safe, by confirming permission and purpose, dropping fields the question does not need, pseudonymizing identifiers with a keyed hash, watching for combinations that re-identify people, suppressing small groups and checking outputs before sharing. Use when a dataset has names, emails, phone numbers, addresses, health, salary or customer records, when someone asks to anonymize data, or before sharing results built on personal data.
+description: "Analyzes data that contains personal information while keeping people safe: confirming permission and purpose, data minimization, pseudonymizing identifiers with a keyed hash (HMAC), checking quasi-identifiers that re-identify people, suppressing small cells and checking outputs before sharing. Practical guidance, not legal advice. Use when a dataset has names, emails, phone numbers, addresses, health, salary or customer records, when someone asks how to anonymize or pseudonymize data, or before sharing results built on personal data."
 license: MIT
 ---
 
-# Analyze Data That Contains Personal Information
+# Analyze Personal Data Safely: Pseudonymize and Anonymize
 
 Customer lists, HR files, patient records and survey responses are about real people. Analysis can be done on them safely, but only with permission, with the least data needed, and with outputs checked so nobody can be picked out. This skill builds those steps into the work. It is practical guidance, not legal advice: privacy law differs by country and sector, so the user should confirm the rules that apply to them.
 
@@ -14,7 +14,7 @@ Ask the user:
 
 - **What is the purpose?** Personal data collected for one purpose may not be usable for another without a further basis or consent. The answer depends on the law where the user and the people in the data are.
 - **Are you allowed to use it for this?** Is there a company policy, a data protection officer or a contract with a client that sets rules?
-- **Where are you and where are the people?** Rules differ. The EU and UK have the GDPR, and many other countries and states have their own laws. Tell the user to check the official regulator's guidance for their location and sector, especially for health, financial, children's or biometric data.
+- **Where are you and where are the people?** Rules differ. The EU has the GDPR, the UK has its own version of it, and many other countries and states have their own laws, some with extra rules for particular sectors. Tell the user to check the official regulator's guidance for their location and sector, especially for health, financial, children's or biometric data.
 - **Where may the data be processed and stored?** Some data must not leave a system, a country or an approved tool.
 
 If the answers are unclear, stop and tell the user what needs to be settled first. Do not upload personal data to any outside service, tool or website without the user's explicit OK.
@@ -41,17 +41,21 @@ import hashlib
 import hmac
 import os
 
+import pandas as pd
+
 SECRET = os.environ["PSEUDONYM_KEY"].encode()
 
-def pseudonym(value: str) -> str:
-    normalized = value.strip().lower()
+def pseudonym(value):
+    if pd.isna(value):  # keep missing values missing
+        return None
+    normalized = str(value).strip().lower()
     return hmac.new(SECRET, normalized.encode(), hashlib.sha256).hexdigest()[:16]
 
 df["customer_token"] = df["email"].map(pseudonym)
 df = df.drop(columns=["email", "name", "phone"])
 ```
 
-The key comes from an environment variable so it is not written into code or notebooks. Normalize values first so the same person always gets the same token.
+The key comes from an environment variable so it is not written into code or notebooks. Use a long random key (for example 32 random bytes), and keep the same key for as long as tokens must link across files: a new key gives everyone new tokens. Normalize values first so the same person always gets the same token, and decide the normalization per field (phone numbers need country codes and punctuation handled, not just lower case). Sixteen hex characters is 64 bits, plenty to avoid two people sharing a token in ordinary datasets. Missing values stay missing, so blanks do not all collapse into one fake person.
 
 ## Watch for re-identification
 

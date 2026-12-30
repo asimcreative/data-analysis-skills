@@ -1,10 +1,10 @@
 ---
 name: messy-data-cleaning
-description: Cleans a messy table step by step with a script and a cleaning log, so every change can be traced, rerun and undone. Covers loading safely, headers, types, dates, number formats, inconsistent categories, whitespace, duplicates and range checks. Use when someone asks to clean a CSV or Excel file, fix messy data, standardize names or dates, remove duplicates, or prepare data for analysis.
+description: "Cleans a messy table with a script and a cleaning log so every change can be traced, rerun and undone: loading safely as text, headers, whitespace, missing value codes, types, date formats, decimal commas, inconsistent categories, duplicates and range checks, with a pandas starter script. Use when someone asks to clean a CSV or Excel file, \"clean this data in Python\", fix messy data, standardize names, cities or dates, remove duplicates, or prepare data for analysis."
 license: MIT
 ---
 
-# Clean a Messy Table Without Losing the Truth
+# Data Cleaning: Clean a Messy CSV or Excel File Step by Step
 
 Cleaning is where analysts quietly change the answer. Every row dropped, every category merged and every date parsed is a choice. This skill does the work in a fixed order, keeps the raw file untouched, and writes a log that lets anyone see what changed and why.
 
@@ -57,7 +57,7 @@ note("load", n, n, f"{df.shape[1]} columns")
 df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
 
 for col in df.columns:
-    df[col] = df[col].str.replace(" ", " ").str.strip().str.replace(r"\s+", " ", regex=True)
+    df[col] = df[col].str.replace("\u00a0", " ").str.strip().str.replace(r"\s+", " ", regex=True)
     df.loc[df[col].str.lower().isin(MISSING), col] = pd.NA
 
 amount = pd.to_numeric(df["amount"], errors="coerce")
@@ -65,7 +65,10 @@ bad = df.loc[amount.isna() & df["amount"].notna(), "amount"]
 note("amount to number", n, n, f"{len(bad)} values failed: {bad.unique()[:10].tolist()}")
 df["amount"] = amount
 
-df["signup_date"] = pd.to_datetime(df["signup_date"], format="%d/%m/%Y", errors="coerce")
+dates = pd.to_datetime(df["signup_date"], format="%d/%m/%Y", errors="coerce")
+bad = df.loc[dates.isna() & df["signup_date"].notna(), "signup_date"]
+note("signup_date to date", n, n, f"{len(bad)} values failed: {bad.unique()[:10].tolist()}")
+df["signup_date"] = dates
 
 before = len(df)
 df = df.drop_duplicates()
@@ -75,7 +78,7 @@ pd.DataFrame(log).to_csv("data/clean/cleaning_log.csv", index=False)
 df.to_csv(OUT, index=False)
 ```
 
-The explicit `format` on the date line is deliberate. Change it to match what the user confirms.
+The explicit `format` on the date line is deliberate. Change it to match what the user confirms. `errors="coerce"` turns anything that does not fit into a missing value without a warning, which is why each conversion logs the values that failed: read them before moving on. `"\u00a0"` is the non-breaking space, which often arrives from web pages and is left in place by spreadsheet TRIM functions and some other tools; replacing it by name makes the step explicit. Note that `pd.to_numeric` reads "1.234" as one point two three four, so check the decimal convention (see the traps above) before this step.
 
 ## The cleaning log
 

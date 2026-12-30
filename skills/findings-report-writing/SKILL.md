@@ -1,10 +1,10 @@
 ---
 name: findings-report-writing
-description: Writes up analysis findings honestly for a decision maker, with the answer first, key numbers with their bases, how confident we are and why, what the result means for the decision, limits, and null or awkward results kept in. Use when someone asks to write up results, summarize an analysis, prepare an insights report, executive summary or data memo, or explain findings to a manager or client.
+description: "Writes up data analysis findings for a decision maker: the answer first, key numbers with their bases, how confident we are and why, what it means for the decision, limits, and null or awkward results kept in, with a reusable report template. Use when someone asks to write up results, summarize an analysis, write an executive summary, insights report or data memo, \"present my findings to leadership\", or explain analysis results to a manager or client."
 license: MIT
 ---
 
-# Write Up Findings Honestly
+# Write a Data Analysis Report and Executive Summary
 
 The report is the only part of the analysis most people will see. If it buries the answer, overstates certainty or drops the inconvenient result, the work behind it does not matter. This skill writes a short report that puts the answer first, shows how sure we are, and keeps the limits in plain view.
 

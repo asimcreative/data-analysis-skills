@@ -1,10 +1,10 @@
 ---
 name: dataset-provenance-check
-description: Checks where a dataset came from before anyone trusts it, covering who collected it and how, what one row means, which records are missing by design, changes in definitions over time, units, time zones and whether the totals match a trusted source. Use when you receive a new CSV, export, database table or third-party dataset, when numbers do not match another report, or before building any analysis on data you did not collect.
+description: "Checks a dataset before anyone trusts it: who collected it and how, what one row means (the grain), duplicate keys, coverage gaps, records missing by design, definition changes over time, units, time zones, selection effects and whether totals reconcile to a trusted figure, ending in a provenance card. Use when you receive a new CSV, export, database table or third-party dataset, when \"my numbers do not match the report\", when asked to validate or sanity-check data quality, or before building analysis on data you did not collect."
 license: MIT
 ---
 
-# Check Where a Dataset Came From
+# Check Where a Dataset Came From Before You Trust It
 
 A clean-looking file can still be the wrong data. It may cover only some customers, use a changed definition halfway through, or count each order twice because of how it was exported. This skill is the short investigation an experienced analyst does before computing anything, and it ends with a one-page provenance card.
 

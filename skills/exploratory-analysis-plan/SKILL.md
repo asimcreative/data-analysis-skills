@@ -1,10 +1,10 @@
 ---
 name: exploratory-analysis-plan
-description: Runs exploratory data analysis with a plan, moving from the shape of the data to single columns, pairs, segments and time, while keeping a log that separates what was seen from what is only suspected, so patterns found by browsing are not reported as proven. Use when someone asks to explore a dataset, find patterns or insights, do EDA, get a first look at new data, or profile a table.
+description: "Runs exploratory data analysis (EDA) with a plan: shape of the data, single columns and distributions, pairs and segments, then time, with an observation log that separates what was seen from what is only suspected, so patterns found by browsing are not reported as proven. Use when someone asks to explore a dataset, do EDA in pandas, Excel or SQL, \"find patterns or insights in this data\", get a first look at new data, profile a table, or wants an EDA checklist."
 license: MIT
 ---
 
-# Explore a Dataset With a Plan
+# Exploratory Data Analysis (EDA) Plan and Checklist
 
 Exploration is for finding good questions, not for proving answers. If you slice a dataset enough ways, something will look interesting by chance. A careful explorer works in a set order, writes down what they see as they go, and labels every pattern as an observation to be tested, not a conclusion.
 
